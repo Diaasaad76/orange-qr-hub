@@ -670,33 +670,92 @@ export default function QRCodesPage() {
     if (next === null) return;
     const title = next.trim();
     if (!title || title === item.title) return;
+    const prev = history;
     const updated = [...history];
     updated[index] = { ...updated[index], title };
     setHistory(updated);
     lsSet(LS_HISTORY, updated);
     if (item.id) {
-      try { await api.put(`/api/qr/history/${item.id}/title`, { title }); } catch {}
+      try {
+        await api.put(`/api/qr/history/${item.id}/title`, { title });
+        setDbWarning(null);
+        toast.success("Renamed");
+      } catch (e: any) {
+        setHistory(prev);
+        lsSet(LS_HISTORY, prev);
+        const msg = e?.message || "Cloud database unavailable";
+        setDbWarning(msg);
+        toast.error(`Rename failed: ${msg}`);
+      }
     }
   }
 
   async function deleteHistory(index: number) {
     const item = history[index];
+    if (!window.confirm(`Delete "${item.title}" from shared history?`)) return;
+    const prev = history;
     const updated = history.filter((_, i) => i !== index);
     setHistory(updated);
     lsSet(LS_HISTORY, updated);
     if (item.id) {
-      try { await api.del(`/api/qr/history/${item.id}`); } catch {}
+      try {
+        await api.del(`/api/qr/history/${item.id}`);
+        setDbWarning(null);
+        toast.success("Deleted");
+      } catch (e: any) {
+        setHistory(prev);
+        lsSet(LS_HISTORY, prev);
+        const msg = e?.message || "Cloud database unavailable";
+        setDbWarning(msg);
+        toast.error(`Delete failed: ${msg}`);
+      }
     }
   }
 
   async function toggleFavorite(index: number) {
+    const prev = history;
     const updated = [...history];
     updated[index] = { ...updated[index], isFavorite: !updated[index].isFavorite };
     setHistory(updated);
     lsSet(LS_HISTORY, updated);
     if (updated[index].id) {
-      try { await api.put(`/api/qr/history/${updated[index].id}/favorite`); } catch {}
+      try {
+        await api.put(`/api/qr/history/${updated[index].id}/favorite`);
+        setDbWarning(null);
+      } catch (e: any) {
+        setHistory(prev);
+        lsSet(LS_HISTORY, prev);
+        const msg = e?.message || "Cloud database unavailable";
+        setDbWarning(msg);
+        toast.error(`Could not update favorite: ${msg}`);
+      }
     }
+  }
+
+  function copyHistoryUrls(item: HistoryItem) {
+    const parts = collectItemUrls(item);
+    if (parts.length === 0) { toast.error("No URLs found in this entry"); return; }
+    const text = parts.length === 1 ? parts[0].url : parts.map((p) => `${p.label}: ${p.url}`).join("\n");
+    navigator.clipboard.writeText(text)
+      .then(() => toast.success(parts.length === 1 ? "URL copied" : `${parts.length} URLs copied`))
+      .catch(() => toast.error("Failed to copy URLs"));
+  }
+
+  function exportHistoryCSV() {
+    if (history.length === 0) { toast.error("No history to export"); return; }
+    const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const headers = ["Title", "Tab", "Course", "Instructor", "Location", "Provider", "Created By", "Created At", "Favorite", "URLs"];
+    const rows = history.map((h) => {
+      const vals = h.data?.values || {};
+      const urls = collectItemUrls(h).map((p) => (p.label ? `${p.label}: ${p.url}` : p.url)).join(" | ");
+      return [h.title, h.tab, vals.CourseName || "", vals.Instructor || "", vals.Course_loc || "", vals.Provider || "", h.userName || "", h.timestamp || "", h.isFavorite ? "Yes" : "No", urls].map(esc).join(",");
+    });
+    const csv = "\uFEFF" + [headers.map(esc).join(","), ...rows].join("\r\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    triggerDownload(`QR_History_${new Date().toISOString().slice(0, 10)}.csv`, url);
+    URL.revokeObjectURL(url);
+    toast.success(`Exported ${history.length} rows to CSV`);
   }
 
   async function saveTemplate() {
@@ -1369,255 +1428,6 @@ export default function QRCodesPage() {
     return course ? `${safeFileName(course)}_${safeFileName(label)}` : `QRCode_${safeFileName(label)}_${Date.now()}`;
   }
 
-  async function renderMobileMockupDataUrl(opts: {
-    id?: string;
-    srcCanvasOverride?: HTMLCanvasElement | null;
-    custOverride?: Partial<QRCustomization>;
-    stepBadge: string;
-    screenTitle: string;
-    screenSub: string;
-    accent: string;
-    courseName?: string;
-  }): Promise<string | null> {
-    const qrContainer = opts.id ? document.getElementById(`qrCode_${opts.id}`) : null;
-    const srcCanvas =
-      opts.srcCanvasOverride
-      || (opts.id ? qrCanvasRef.current[opts.id] : null)
-      || (qrContainer?.querySelector("canvas") as HTMLCanvasElement | null)
-      || null;
-    if (!srcCanvas) { toast.error("QR canvas missing"); return null; }
-
-    const W = 300;
-    const H = 480;
-    const scale = 3.5;
-    const out = document.createElement("canvas");
-    out.width = W * scale;
-    out.height = H * scale;
-    const ctx = out.getContext("2d")!;
-    ctx.scale(scale, scale);
-
-    const rrect = (x: number, y: number, w: number, h: number, r: number) => {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    };
-
-    ctx.fillStyle = "#334155";
-    rrect(15, 96, 4, 28, 2); ctx.fill();
-    rrect(15, 132, 4, 28, 2); ctx.fill();
-    rrect(281, 112, 4, 38, 2); ctx.fill();
-
-    ctx.save();
-    ctx.shadowColor = "rgba(14, 40, 65, 0.18)";
-    ctx.shadowBlur = 22;
-    ctx.shadowOffsetY = 8;
-    ctx.fillStyle = "#1E293B";
-    rrect(18, 10, 264, 448, 38);
-    ctx.fill();
-    ctx.restore();
-
-    ctx.strokeStyle = "#475569";
-    ctx.lineWidth = 1.5;
-    rrect(18.75, 10.75, 262.5, 446.5, 37.5);
-    ctx.stroke();
-
-    ctx.fillStyle = "#0F172A";
-    rrect(22, 14, 256, 440, 34);
-    ctx.fill();
-
-    ctx.save();
-    rrect(28, 20, 244, 428, 29);
-    ctx.clip();
-
-    ctx.fillStyle = "#F8FAFC";
-    ctx.fillRect(28, 20, 244, 428);
-
-    ctx.fillStyle = "#FFFFFF";
-    ctx.fillRect(28, 20, 244, 30);
-    ctx.fillStyle = "#0F172A";
-    ctx.font = "bold 10.5px Arial";
-    ctx.textAlign = "left";
-    ctx.textBaseline = "middle";
-    ctx.fillText("9:41", 44, 36);
-
-    rrect(116, 26, 68, 16, 8);
-    ctx.fill();
-    ctx.fillStyle = "#1E293B";
-    ctx.beginPath(); ctx.arc(172, 34, 3, 0, Math.PI * 2); ctx.fill();
-
-    ctx.fillStyle = "#0F172A";
-    for (let i = 0; i < 4; i++) {
-      const bh = 3 + i * 2;
-      ctx.fillRect(218 + i * 4, 40 - bh, 2.5, bh);
-    }
-    ctx.strokeStyle = "#0F172A";
-    ctx.lineWidth = 1.2;
-    rrect(239, 31, 16, 9, 2);
-    ctx.stroke();
-    ctx.fillRect(241, 33, 11, 5);
-    ctx.fillRect(256, 33.5, 1.5, 4);
-
-    ctx.fillStyle = opts.accent;
-    ctx.fillRect(28, 50, 244, 36);
-    ctx.fillStyle = "#FF6600";
-    rrect(40, 58, 20, 20, 3);
-    ctx.fill();
-    if (opts.accent.toUpperCase() === "#FF6600") {
-      ctx.strokeStyle = "#FFFFFF";
-      ctx.lineWidth = 1.2;
-      rrect(40, 58, 20, 20, 3);
-      ctx.stroke();
-    }
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "bold 4.8px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("orange", 50, 74);
-
-    ctx.font = "bold 12px Arial";
-    ctx.textAlign = "left";
-    ctx.fillText("Orange MSurvey", 67, 68.5);
-
-    ctx.fillStyle = "rgba(255,255,255,0.2)";
-    rrect(218, 60, 42, 16, 8);
-    ctx.fill();
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "bold 8.5px Arial";
-    ctx.textAlign = "center";
-    ctx.fillText("LIVE", 239, 68.5);
-
-    const isOrange = opts.accent.toUpperCase() === "#FF6600";
-    ctx.fillStyle = isOrange ? "#FFF1E6" : "#E8EEF5";
-    rrect(74, 96, 152, 19, 9.5);
-    ctx.fill();
-    ctx.fillStyle = opts.accent;
-    ctx.font = "bold 9px Arial";
-    ctx.fillText(opts.stepBadge, 150, 106);
-
-    ctx.fillStyle = "#0F172A";
-    ctx.font = "bold 17px Arial";
-    ctx.fillText(opts.screenTitle, 150, 130);
-    ctx.fillStyle = "#64748B";
-    ctx.font = "10.5px Arial";
-    ctx.fillText(opts.screenSub, 150, 147);
-
-    ctx.save();
-    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
-    ctx.shadowBlur = 12;
-    ctx.shadowOffsetY = 4;
-    ctx.fillStyle = "#FFFFFF";
-    rrect(44, 160, 212, 224, 18);
-    ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = "#E2E8F0";
-    ctx.lineWidth = 1;
-    rrect(44, 160, 212, 224, 18);
-    ctx.stroke();
-
-    const qrBox = 166;
-    const qx = (W - qrBox) / 2;
-    const qy = 176;
-    const bPad = 7;
-    const arm = 16;
-    ctx.strokeStyle = opts.accent;
-    ctx.lineWidth = 2.8;
-    ctx.lineCap = "round";
-    const corners: [number, number, number, number][] = [
-      [qx - bPad, qy - bPad, 1, 1],
-      [qx + qrBox + bPad, qy - bPad, -1, 1],
-      [qx - bPad, qy + qrBox + bPad, 1, -1],
-      [qx + qrBox + bPad, qy + qrBox + bPad, -1, -1],
-    ];
-    for (const [cx, cy, dx, dy] of corners) {
-      ctx.beginPath();
-      ctx.moveTo(cx, cy + dy * arm);
-      ctx.lineTo(cx, cy);
-      ctx.lineTo(cx + dx * arm, cy);
-      ctx.stroke();
-    }
-
-    const effCust = { ...custRef.current, ...(opts.custOverride || {}) };
-    const effLogo = opts.custOverride !== undefined ? (opts.custOverride.logo ?? null) : logoFileRef.current;
-    const effLogoSize = opts.custOverride?.visualSettings?.logoSize ?? visualRef.current.logoSize;
-    ctx.fillStyle = effCust.bgColor || "#FFFFFF";
-    ctx.fillRect(qx, qy, qrBox, qrBox);
-    ctx.drawImage(srcCanvas, qx, qy, qrBox, qrBox);
-
-    if (effLogo) {
-      try {
-        const logoImg = await new Promise<HTMLImageElement>((resolve, reject) => {
-          const im = new Image();
-          im.onload = () => resolve(im);
-          im.onerror = () => reject(new Error("logo load failed"));
-          im.src = effLogo;
-        });
-        const lSz = qrBox * (effLogoSize / 100);
-        const lx = qx + (qrBox - lSz) / 2;
-        const ly = qy + (qrBox - lSz) / 2;
-        ctx.fillStyle = "#FFFFFF";
-        rrect(lx - 4, ly - 4, lSz + 8, lSz + 8, 5);
-        ctx.fill();
-        ctx.drawImage(logoImg, lx, ly, lSz, lSz);
-      } catch {}
-    }
-
-    const cap = (opts.courseName || "msurvey.orange.com").trim();
-    ctx.font = "bold 9.5px Arial";
-    let shortCap = cap;
-    while (shortCap.length > 6 && ctx.measureText(shortCap).width > 188) {
-      shortCap = shortCap.slice(0, -2).trimEnd() + "…";
-    }
-    ctx.fillStyle = "#475569";
-    ctx.fillText(shortCap, 150, 368);
-
-    ctx.fillStyle = opts.accent;
-    rrect(52, 396, 196, 28, 14);
-    ctx.fill();
-    ctx.fillStyle = "#FFFFFF";
-    ctx.font = "bold 10.5px Arial";
-    ctx.fillText("Open Camera & Scan QR", 150, 410.5);
-
-    ctx.fillStyle = "#CBD5E1";
-    rrect(112, 436, 76, 4, 2);
-    ctx.fill();
-
-    ctx.restore();
-    return out.toDataURL("image/png");
-  }
-
-  function addSlideChrome(slide: any, pptx: any, courseTitle: string, subtitleLine: string) {
-    slide.background = { color: "FFFFFF" };
-    slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10.0, h: 0.08, fill: { color: "FF6600" }, line: { color: "FF6600", width: 0 } });
-    slide.addShape(pptx.ShapeType.rect, { x: 0.42, y: 0.22, w: 0.40, h: 0.40, fill: { color: "FF6600" }, line: { color: "FF6600", width: 0 } });
-    slide.addText("orange", { x: 0.42, y: 0.44, w: 0.40, h: 0.16, fontSize: 6.5, bold: true, color: "FFFFFF", align: "center" });
-    slide.addText("ORANGE EGYPT  ·  LEARNING & DEVELOPMENT", {
-      x: 0.9, y: 0.17, w: 8.2, h: 0.22, fontSize: 9, bold: true, color: "FF6600", align: "center", charSpacing: 1.5,
-    });
-    const titlePt = courseTitle.length > 55 ? 19 : courseTitle.length > 36 ? 23 : 27;
-    slide.addText(courseTitle, {
-      x: 0.9, y: 0.39, w: 8.2, h: 0.52, fontSize: titlePt, bold: true, color: "0E2841", align: "center", valign: "middle",
-    });
-    if (subtitleLine) {
-      slide.addText(subtitleLine, {
-        x: 0.9, y: 0.91, w: 8.2, h: 0.22, fontSize: 10, color: "64748B", align: "center",
-      });
-    }
-    slide.addText("Point your mobile camera at the screen above to open MSurvey", {
-      x: 0.5, y: 5.30, w: 9.0, h: 0.22, fontSize: 9, color: "94A3B8", align: "center",
-    });
-  }
-
-  function buildSessionMetaLine(vals: Record<string, string> = surveyValues): string {
-    return [
-      vals.Instructor ? `Instructor: ${vals.Instructor.trim()}` : "",
-      vals.Course_loc ? `Location: ${vals.Course_loc.trim()}` : "",
-      vals.Provider ? `Provider: ${vals.Provider.trim()}` : "",
-    ].filter(Boolean).join("   ·   ");
-  }
-
   async function downloadPNG(id: string) {
     const dataUrl = await getCapturedImage(id);
     if (!dataUrl) return;
@@ -1869,17 +1679,85 @@ export default function QRCodesPage() {
     }
   }
 
+  async function downloadSinglePPTX(id: string) {
+    if (!window.PptxGenJS) { toast.error("PPTX library still loading..."); return; }
+    try {
+      const result = qrResults.find((r) => r.id === id);
+      const isEval = id === "evaluation_qr" || /eval/i.test(result?.title || "");
+      const isAtt = id === "attendance_qr" || /attend/i.test(result?.title || "");
+      const courseName = (surveyValues.CourseName || visualRef.current.titleText || "").trim();
+      const instructor = (surveyValues.Instructor || "").trim();
+      const qrDataUrl = await renderRoomQrDataUrl({ id });
+      if (!qrDataUrl) return;
+
+      const pptx = new window.PptxGenJS();
+      pptx.layout = "LAYOUT_WIDE";
+      await addRoomTemplateSlide(pptx, {
+        qrDataUrl,
+        heading: isEval ? "Thank you!" : "Welcome!",
+        bannerLabel: isAtt ? "Training Attendance" : isEval ? "Training Evaluation" : (result?.title || "Scan QR Code"),
+        courseName,
+        instructor,
+      });
+      pptx.writeFile({ fileName: `${exportBaseName(id)}.pptx` });
+    } catch (e) {
+      console.error("Single PPTX failed:", e);
+      toast.error("Failed to generate PPTX");
+    }
+  }
+
   async function printQR(id: string) {
-    const courseName = (surveyValues.CourseName || visualRef.current.titleText || "QR Code").trim();
-    const dataUrl = await getCapturedImage(id);
-    if (!dataUrl) return;
-    const w = window.open("", "_blank", "width=760,height=680");
+    const escHtml = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const result = qrResults.find((r) => r.id === id);
+    const isEval = id === "evaluation_qr" || /eval/i.test(result?.title || "");
+    const isAtt = id === "attendance_qr" || /attend/i.test(result?.title || "");
+    const heading = isEval ? "Thank you!" : "Welcome!";
+    const banner = isAtt ? "Training Attendance" : isEval ? "Training Evaluation" : (result?.title || "Scan QR Code");
+    const courseName = (surveyValues.CourseName || visualRef.current.titleText || "").trim();
+    const instructor = (surveyValues.Instructor || "").trim();
+    const qrDataUrl = await renderRoomQrDataUrl({ id });
+    if (!qrDataUrl) return;
+    const [bgData, logoData] = await Promise.all([
+      loadPublicDataUrl("/orange-qr-room-bg.png"),
+      loadPublicDataUrl("/orange-logo.png"),
+    ]);
+    const w = window.open("", "_blank", "width=1100,height=680");
     if (!w) { toast.error("Allow pop-ups to print directly"); return; }
-    w.document.write(`<!doctype html><html><head><title>${courseName}</title><style>
-      @page { size: A4 portrait; margin: 12mm; }
-      body { margin: 0; display: flex; justify-content: center; padding-top: 18mm; background: #fff; }
-      img { max-width: 95mm; height: auto; }
-    </style></head><body><img src="${dataUrl}" alt="QR Code" /><script>window.onload=()=>{setTimeout(()=>{window.print();},150);};</script></body></html>`);
+    const coursePt = courseName.length > 70 ? "20pt" : courseName.length > 45 ? "24pt" : courseName.length > 26 ? "30pt" : "36pt";
+    const bannerPt = banner.length > 24 ? "11pt" : banner.length > 19 ? "13pt" : "15.5pt";
+    w.document.write(`<!doctype html><html><head><title>${escHtml(courseName || banner)}</title><style>
+      @page { size: A4 landscape; margin: 0; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #fff; font-family: Arial, Helvetica, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+      .slide { position: relative; width: 297mm; height: 167mm; overflow: hidden; background: #fff; }
+      .bg { position: absolute; left: 1.25%; top: 0; width: 56.25%; height: 100%; object-fit: contain; }
+      .logo { position: absolute; left: 41.55%; top: 14%; width: 3%; }
+      .banner { position: absolute; left: 24.3%; top: 20.3%; width: 20.55%; height: 7.5%; background: #FF7900; color: #fff; font-weight: bold; font-size: ${bannerPt}; display: flex; align-items: center; justify-content: center; text-align: center; }
+      .qr { position: absolute; left: 27.95%; top: 35.35%; width: 13.95%; }
+      .scan { position: absolute; left: 24.3%; top: 63.2%; width: 20.55%; font-weight: bold; font-size: 20pt; color: #000; text-align: center; }
+      .org { position: absolute; left: 24%; top: 71.6%; width: 21.2%; font-weight: bold; font-size: 13.5pt; color: #111827; text-align: center; }
+      .mail { position: absolute; left: 23.9%; top: 76.4%; width: 21.4%; font-weight: bold; font-size: 9.5pt; color: #D95F00; text-align: center; }
+      .right { position: absolute; left: 55.1%; top: 0; width: 42%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 11% 0 13%; text-align: center; }
+      .heading { font-size: 56pt; font-weight: bold; color: #000; line-height: 1.05; }
+      .meta { display: flex; flex-direction: column; gap: 14px; }
+      .course { font-size: ${coursePt}; font-weight: bold; color: #FF7900; line-height: 1.2; }
+      .trainer { font-size: 25pt; font-weight: bold; color: #FF7900; }
+      .brand { font-size: 26pt; font-weight: bold; color: #FF7900; }
+      @media print { body { min-height: auto; } .slide { width: 100vw; height: 56.25vw; max-height: 100vh; } }
+    </style></head><body><div class="slide">
+      <img class="bg" src="${bgData}" alt="" />
+      <img class="logo" src="${logoData}" alt="orange" />
+      <div class="banner">${escHtml(banner)}</div>
+      <img class="qr" src="${qrDataUrl}" alt="QR Code" />
+      <div class="scan">Scan me!</div>
+      <div class="org">Orange Egypt L&amp;D</div>
+      <div class="mail">learnanddev-eg@orange.com</div>
+      <div class="right">
+        <div class="heading">${escHtml(heading)}</div>
+        <div class="meta">${courseName ? `<div class="course">${escHtml(courseName)}</div>` : ""}${instructor ? `<div class="trainer">${escHtml(instructor)}</div>` : ""}</div>
+        <div class="brand">Orange Egypt L&amp;D</div>
+      </div>
+    </div><script>window.onload=()=>{setTimeout(()=>{window.print();},200);};</script></body></html>`);
     w.document.close();
   }
 
@@ -2526,6 +2404,7 @@ export default function QRCodesPage() {
                 <div className="flex flex-wrap gap-2 mt-4 justify-center">
                   <button onClick={() => downloadPNG(r.id)} className="px-3 py-2 bg-green-500 text-white text-sm rounded-lg hover:bg-green-600 transition-colors">PNG</button>
                   <button onClick={() => downloadSVG(r.id)} className="px-3 py-2 bg-green-500 text-white text-sm rounded-lg hover:bg-green-600 transition-colors">SVG</button>
+                  {qrResults.length === 1 && <button onClick={() => downloadSinglePPTX(r.id)} className="px-3 py-2 bg-[#d44a27] text-white text-sm rounded-lg hover:bg-[#b03d20] transition-colors">PPTX</button>}
                   <button onClick={() => printQR(r.id)} className="px-3 py-2 bg-[#0E2841] text-white text-sm rounded-lg hover:bg-[#1a3a5c] transition-colors">Print</button>
                   <button onClick={() => copyToClipboard(r.id)} className="px-3 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition-colors">Copy</button>
                 </div>
@@ -2553,6 +2432,7 @@ export default function QRCodesPage() {
                 <input type="checkbox" checked={showFavOnly} onChange={(e) => setShowFavOnly(e.target.checked)} />
                 Favorites Only
               </label>
+              <button onClick={exportHistoryCSV} className="text-xs px-2 py-1 bg-white border border-green-200 rounded text-green-700 hover:bg-green-50">Export CSV</button>
               <button onClick={() => loadHistory()} className="text-xs px-2 py-1 bg-white border border-green-200 rounded text-green-700 hover:bg-green-50">Refresh</button>
               <span className="text-xs text-gray-400">{sectionsOpen.history ? "Collapse" : "Expand"}</span>
             </div>
@@ -2604,6 +2484,7 @@ export default function QRCodesPage() {
                               onClick={() => toggleFavorite(realIndex)}
                               className={`text-lg px-1 ${item.isFavorite ? "text-amber-400" : "text-gray-300"}`}
                             >{item.isFavorite ? "★" : "☆"}</button>
+                            <button onClick={() => copyHistoryUrls(item)} className="px-2 py-1 text-xs bg-slate-600 text-white rounded hover:bg-slate-700 font-medium" title="Copy survey URL(s)">URL</button>
                             <button onClick={() => downloadHistoryPPTX(item)} className="px-2 py-1 text-xs bg-[#d44a27] text-white rounded hover:bg-[#b03d20] font-medium" title="Download real-room PowerPoint deck">PPTX</button>
                             <button onClick={() => downloadHistoryItem(item)} className="px-2 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700 font-medium">PNGs</button>
                             <button onClick={() => loadFromItem(item)} className="px-2 py-1 text-xs bg-blue-500 text-white rounded hover:bg-blue-600 font-medium">Reload</button>
