@@ -94,15 +94,15 @@ interface TemplateItem {
 /* ── Defaults ───────────────────────────────────────────────────────────── */
 
 const DEFAULT_VISUAL: VisualSettings = {
-  frame: "none", framePadding: 20, topText: "", bottomText: "",
+  frame: "none", framePadding: 16, topText: "", bottomText: "",
   textColor: "#333333", textSize: 18, fontStyle: "Arial",
   badge: "none", badgeSize: 30, logoPos: "center", logoSize: 30,
   titleEnabled: false, titleText: "", titlePosition: "above",
-  titleSize: 22, titleColor: "#0E2841", titleFontStyle: "Arial", titleBold: true,
+  titleSize: 30, titleColor: "#0E2841", titleFontStyle: "Arial", titleBold: true,
 };
 
 const DEFAULT_CUSTOMIZATION: QRCustomization = {
-  size: 300, fgColor: "#000000", bgColor: "#ffffff",
+  size: 180, fgColor: "#000000", bgColor: "#ffffff",
   mixed: false, useGradient: false,
   gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0",
   dotType: "square", cornerType: "square",
@@ -112,32 +112,32 @@ const DEFAULT_CUSTOMIZATION: QRCustomization = {
 const ORANGE_PRESETS: TemplateItem[] = [
   {
     localId: "preset_orange_classic", name: "Orange Classic", tab: "custom", data: {},
-    customization: { size: 300, fgColor: "#FF6600", bgColor: "#ffffff", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "rounded", cornerType: "dot", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "orange", framePadding: 15 } },
+    customization: { size: 180, fgColor: "#FF6600", bgColor: "#ffffff", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "rounded", cornerType: "dot", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "orange", framePadding: 14 } },
     isDefault: false,
   },
   {
     localId: "preset_orange_gradient", name: "Orange Gradient", tab: "custom", data: {},
-    customization: { size: 300, fgColor: "#FF6600", bgColor: "#ffffff", mixed: false, useGradient: true, gradC1: "#FF6600", gradC2: "#0E2841", gradRot: "135", dotType: "classy-rounded", cornerType: "extra-rounded", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "gradient", framePadding: 15 } },
+    customization: { size: 180, fgColor: "#FF6600", bgColor: "#ffffff", mixed: false, useGradient: true, gradC1: "#FF6600", gradC2: "#0E2841", gradRot: "135", dotType: "classy-rounded", cornerType: "extra-rounded", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "gradient", framePadding: 14 } },
     isDefault: false,
   },
   {
     localId: "preset_orange_mixed", name: "Orange Mixed", tab: "custom", data: {},
-    customization: { size: 300, fgColor: "#000000", bgColor: "#ffffff", mixed: true, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "extra-rounded", cornerType: "dot", logo: null, visualSettings: { ...DEFAULT_VISUAL } },
+    customization: { size: 180, fgColor: "#000000", bgColor: "#ffffff", mixed: true, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "extra-rounded", cornerType: "dot", logo: null, visualSettings: { ...DEFAULT_VISUAL } },
     isDefault: false,
   },
   {
     localId: "preset_navy_elegant", name: "Navy Elegant", tab: "custom", data: {},
-    customization: { size: 300, fgColor: "#0E2841", bgColor: "#ffffff", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "classy", cornerType: "square", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "simple", framePadding: 20 } },
+    customization: { size: 180, fgColor: "#0E2841", bgColor: "#ffffff", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "classy", cornerType: "square", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "simple", framePadding: 16 } },
     isDefault: false,
   },
   {
     localId: "preset_scan_me", name: "Scan Me", tab: "custom", data: {},
-    customization: { size: 300, fgColor: "#FF6600", bgColor: "#ffffff", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "dots", cornerType: "dot", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "orange", framePadding: 20, titleText: "SCAN ME", titlePosition: "above", titleColor: "#FF6600", titleSize: 20, titleFontStyle: "Arial", titleBold: true } },
+    customization: { size: 180, fgColor: "#FF6600", bgColor: "#ffffff", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "dots", cornerType: "dot", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "orange", framePadding: 16, titleText: "SCAN ME", titlePosition: "above", titleColor: "#FF6600", titleSize: 28, titleFontStyle: "Arial", titleBold: true } },
     isDefault: false,
   },
   {
     localId: "preset_dark_mode", name: "Dark Mode", tab: "custom", data: {},
-    customization: { size: 300, fgColor: "#FF6600", bgColor: "#0E2841", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "rounded", cornerType: "extra-rounded", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "shadow", framePadding: 15 } },
+    customization: { size: 180, fgColor: "#FF6600", bgColor: "#0E2841", mixed: false, useGradient: false, gradC1: "#ff8c00", gradC2: "#000000", gradRot: "0", dotType: "rounded", cornerType: "extra-rounded", logo: null, visualSettings: { ...DEFAULT_VISUAL, frame: "shadow", framePadding: 14 } },
     isDefault: false,
   },
 ];
@@ -252,6 +252,48 @@ function checkUrlHealth(url: string): { valid: boolean; warning: string } {
   return { valid: true, warning };
 }
 
+/* ponytail: 21-byte PNG pHYs DPI chunk so saved/copied PNGs print ~6–9cm wide instead of filling A4 */
+const _CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function injectPngDpi(dataUrl: string, dpi = 150): string {
+  const prefix = "data:image/png;base64,";
+  if (!dataUrl.startsWith(prefix)) return dataUrl;
+  try {
+    const raw = atob(dataUrl.slice(prefix.length));
+    const src = new Uint8Array(raw.length);
+    for (let i = 0; i < raw.length; i++) src[i] = raw.charCodeAt(i);
+    if (src.length < 33 || src[12] !== 0x49 || src[13] !== 0x48 || src[14] !== 0x44 || src[15] !== 0x52) return dataUrl;
+    const ppm = Math.round(dpi / 0.0254);
+    const chunk = new Uint8Array(21);
+    const dv = new DataView(chunk.buffer);
+    dv.setUint32(0, 9);
+    chunk.set([0x70, 0x48, 0x59, 0x73], 4);
+    dv.setUint32(8, ppm);
+    dv.setUint32(12, ppm);
+    chunk[16] = 1;
+    let crc = 0xffffffff;
+    for (let i = 4; i < 17; i++) crc = _CRC_TABLE[(crc ^ chunk[i]) & 0xff] ^ (crc >>> 8);
+    dv.setUint32(17, (crc ^ 0xffffffff) >>> 0);
+    const out = new Uint8Array(src.length + 21);
+    out.set(src.subarray(0, 33), 0);
+    out.set(chunk, 33);
+    out.set(src.subarray(33), 54);
+    let bin = "";
+    for (let i = 0; i < out.length; i += 8192) bin += String.fromCharCode(...out.subarray(i, i + 8192));
+    return prefix + btoa(bin);
+  } catch {
+    return dataUrl;
+  }
+}
+
 /* ── Page Component ─────────────────────────────────────────────────────── */
 
 export default function QRCodesPage() {
@@ -323,15 +365,25 @@ export default function QRCodesPage() {
 
   // --- QR result
   const [qrResults, setQrResults] = useState<{ id: string; title: string; url: string; verified: boolean | null; verifyMsg: string }[]>([]);
-  const qrResultsRef = useRef<{ id: string; title: string }[]>([]);
+  const qrResultsRef = useRef<{ id: string; title: string; url?: string }[]>([]);
   const titleTextRef = useRef<string | null>(null);
   const qrInstancesRef = useRef<Record<string, any>>({});
   const qrCanvasRef = useRef<Record<string, HTMLCanvasElement>>({});
+  const custRef = useRef<QRCustomization>(cust);
+  custRef.current = cust;
+  const visualRef = useRef<VisualSettings>(visual);
+  visualRef.current = visual;
+  const logoFileRef = useRef<string | null>(logoFile);
+  logoFileRef.current = logoFile;
+  const renderBatchRef = useRef(0);
+  const suppressLiveEffectRef = useRef(false);
 
   // --- History & Templates
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [templates, setTemplates] = useState<TemplateItem[]>([]);
   const [showFavOnly, setShowFavOnly] = useState(false);
+  const [historySearch, setHistorySearch] = useState("");
+  const [dbWarning, setDbWarning] = useState<string | null>(null);
 
   // --- Collapsible sections
   const [sectionsOpen, setSectionsOpen] = useState<Record<string, boolean>>({ visual: false, templates: false, customize: true, history: true, surveyConfig: false });
@@ -350,14 +402,15 @@ export default function QRCodesPage() {
 
   /* Live re-render on customization changes */
   useEffect(() => {
-    if (qrResults.length === 0) return;
+    if (qrResults.length === 0 || suppressLiveEffectRef.current) return;
+    const batch = ++renderBatchRef.current;
     let cancelled = false;
     const t = setTimeout(async () => {
       for (const r of qrResults) {
-        if (cancelled) return;
+        if (cancelled || batch !== renderBatchRef.current) return;
         await renderQR(r.id, r.url);
-        if (cancelled) return;
-        await swapInComposedCanvas(r.id);
+        if (cancelled || batch !== renderBatchRef.current) return;
+        await swapInComposedCanvas(r.id, batch);
       }
     }, 120);
     return () => { cancelled = true; clearTimeout(t); };
@@ -365,12 +418,13 @@ export default function QRCodesPage() {
 
   /* Visual enhancements live re-render */
   useEffect(() => {
-    if (qrResults.length === 0) return;
+    if (qrResults.length === 0 || suppressLiveEffectRef.current) return;
+    const batch = ++renderBatchRef.current;
     let cancelled = false;
     const t = setTimeout(async () => {
       for (const r of qrResults) {
-        if (cancelled) return;
-        await swapInComposedCanvas(r.id);
+        if (cancelled || batch !== renderBatchRef.current) return;
+        await swapInComposedCanvas(r.id, batch);
       }
     }, 80);
     return () => { cancelled = true; clearTimeout(t); };
@@ -405,7 +459,10 @@ export default function QRCodesPage() {
       }));
       setHistory(items);
       lsSet(LS_HISTORY, items);
-    } catch {
+      setDbWarning(null);
+    } catch (e: any) {
+      const msg = e?.message || "Cloud database unavailable";
+      setDbWarning(`${msg} — showing history saved in this browser only.`);
       setHistory(lsGet<HistoryItem[]>(LS_HISTORY, []));
     }
   }
@@ -481,18 +538,66 @@ export default function QRCodesPage() {
     return (s || "qr").replace(/[^\w\d\- ]+/g, "_").replace(/\s+/g, "_").slice(0, 80) || "qr";
   }
 
-  async function urlToPngDataUrl(url: string, size = 512): Promise<string> {
+  async function urlToPngDataUrl(url: string, title = "", sub = "", qrSize = 180): Promise<string> {
     if (!window.QRCodeStyling) throw new Error("QR library not ready");
     const tmp = document.createElement("div");
     tmp.style.display = "none";
     document.body.appendChild(tmp);
     try {
-      const inst = new window.QRCodeStyling({ width: size, height: size, data: url });
+      const inst = new window.QRCodeStyling({ width: qrSize, height: qrSize, data: url });
       await inst.append(tmp);
       await new Promise((r) => requestAnimationFrame(() => r(null)));
-      const canvas = tmp.querySelector("canvas") as HTMLCanvasElement | null;
-      if (!canvas) throw new Error("QR canvas missing");
-      return canvas.toDataURL("image/png");
+      const qrCanvas = tmp.querySelector("canvas") as HTMLCanvasElement | null;
+      if (!qrCanvas) throw new Error("QR canvas missing");
+
+      const measure = document.createElement("canvas").getContext("2d")!;
+      const maxTextW = 360;
+      const wrap = (txt: string, sz: number) => {
+        if (!txt) return [] as string[];
+        measure.font = `bold ${sz}px Arial`;
+        const lines: string[] = [];
+        let cur = "";
+        for (const w of txt.split(/\s+/)) {
+          const t = cur ? cur + " " + w : w;
+          if (measure.measureText(t).width <= maxTextW) cur = t;
+          else { if (cur) lines.push(cur); cur = w; }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      };
+      const tLines = wrap(title.trim(), 30);
+      const sLines = wrap(sub.trim(), 20);
+      const measureMax = (lines: string[], sz: number) => {
+        measure.font = `bold ${sz}px Arial`;
+        return lines.reduce((m, l) => Math.max(m, measure.measureText(l).width), 0);
+      };
+      const contentW = Math.max(qrSize, Math.ceil(measureMax(tLines, 30)), Math.ceil(measureMax(sLines, 20)));
+      const pad = 24;
+      const tH = tLines.length ? tLines.length * 38 + 8 : 0;
+      const sH = sLines.length ? sLines.length * 26 + 12 : 0;
+      const totalW = contentW + pad * 2;
+      const totalH = pad + tH + sH + qrSize + pad;
+      const scale = 1.5;
+
+      const out = document.createElement("canvas");
+      out.width = Math.ceil(totalW * scale);
+      out.height = Math.ceil(totalH * scale);
+      const ctx = out.getContext("2d")!;
+      ctx.scale(scale, scale);
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, totalW, totalH);
+      ctx.textAlign = "center";
+      let y = pad;
+      ctx.fillStyle = "#0E2841";
+      ctx.font = "bold 30px Arial";
+      for (const l of tLines) { ctx.fillText(l, totalW / 2, y + 28); y += 38; }
+      if (tLines.length) y += 8;
+      ctx.fillStyle = "#FF6600";
+      ctx.font = "bold 20px Arial";
+      for (const l of sLines) { ctx.fillText(l, totalW / 2, y + 18); y += 26; }
+      if (sLines.length) y += 12;
+      ctx.drawImage(qrCanvas, (totalW - qrSize) / 2, y, qrSize, qrSize);
+      return injectPngDpi(out.toDataURL("image/png"), 150);
     } finally {
       document.body.removeChild(tmp);
     }
@@ -509,13 +614,14 @@ export default function QRCodesPage() {
     const parts = collectItemUrls(item);
     if (parts.length === 0) { toast.error("No URLs found in this entry"); return; }
 
-    const base = safeFileName(item.title);
+    const courseTitle = (item.data?.values?.CourseName || item.customization?.visualSettings?.titleText || item.title.split(" — ")[0] || "").trim();
+    const base = safeFileName(courseTitle || item.title);
     const txt = parts.map((p) => `${p.label}: ${p.url}`).join("\r\n");
     triggerDownload(`${base}_URLs.txt`, "data:text/plain;charset=utf-8," + encodeURIComponent(txt));
 
     for (const p of parts) {
       try {
-        const png = await urlToPngDataUrl(p.url, 512);
+        const png = await urlToPngDataUrl(p.url, courseTitle, parts.length > 1 ? p.label : "");
         triggerDownload(`${base}_${safeFileName(p.label)}.png`, png);
       } catch (e: any) {
         console.error("QR download failed:", e);
@@ -528,12 +634,12 @@ export default function QRCodesPage() {
   async function saveHistory(item: HistoryItem) {
     const creator = userName.trim() || "Colleague";
     const itemWithUser = { ...item, userName: creator };
-    const updated = [itemWithUser, ...history].slice(0, 50);
+    const updated = [itemWithUser, ...history].slice(0, 200);
     setHistory(updated);
     lsSet(LS_HISTORY, updated);
 
     try {
-      await api.post("/api/qr/history", {
+      const saved = await api.post<any>("/api/qr/history", {
         title: item.title,
         tab: item.tab,
         data_json: JSON.stringify(item.data),
@@ -541,8 +647,20 @@ export default function QRCodesPage() {
         is_favorite: item.isFavorite,
         user_name: creator,
       });
-    } catch {
-      // localStorage has it
+      setDbWarning(null);
+      if (saved?.id != null) {
+        setHistory((prev) => {
+          const next = prev.map((h) =>
+            h.localId && h.localId === item.localId ? { ...h, id: saved.id, timestamp: saved.created_at || h.timestamp } : h
+          );
+          lsSet(LS_HISTORY, next);
+          return next;
+        });
+      }
+    } catch (e: any) {
+      const msg = e?.message || "Cloud database unavailable";
+      setDbWarning(`${msg} — new QR codes are saved in this browser only until restored.`);
+      toast.warning("Saved locally in this browser only — cloud database unreachable");
     }
   }
 
@@ -671,18 +789,25 @@ export default function QRCodesPage() {
     results: { id: string; url: string }[],
     onAllRendered?: () => void
   ) {
+    const batch = ++renderBatchRef.current;
+    suppressLiveEffectRef.current = true;
+    setTimeout(() => { suppressLiveEffectRef.current = false; }, 220);
+
     let attempts = 0;
     const tryRender = () => {
+      if (batch !== renderBatchRef.current) return;
       const allExist = results.every((r) => document.getElementById(`qrCode_${r.id}`));
       const libReady = typeof window !== "undefined" && !!window.QRCodeStyling;
       if (allExist && libReady) {
         (async () => {
           for (const r of results) {
+            if (batch !== renderBatchRef.current) return;
             await renderQR(r.id, r.url);
-            await verifyQR(r.id, r.url);
-            await swapInComposedCanvas(r.id);
+            if (batch !== renderBatchRef.current) return;
+            await swapInComposedCanvas(r.id, batch);
+            verifyQR(r.id, r.url);
           }
-          onAllRendered?.();
+          if (batch === renderBatchRef.current) onAllRendered?.();
         })();
       } else if (attempts < 100) {
         attempts++;
@@ -691,7 +816,7 @@ export default function QRCodesPage() {
         toast.error("QR library failed to load. Please refresh the page.");
       }
     };
-    setTimeout(tryRender, 50);
+    setTimeout(tryRender, 30);
   }
 
   async function generateQR() {
@@ -706,7 +831,11 @@ export default function QRCodesPage() {
            || surveyConfigs[surveyType]?.name || "")
         : "";
       effectiveTitleText = courseName || fallback;
-      if (effectiveTitleText) setVisual((v) => ({ ...v, titleText: effectiveTitleText }));
+      if (effectiveTitleText) {
+        const nextVis = { ...visualRef.current, titleText: effectiveTitleText };
+        visualRef.current = nextVis;
+        setVisual(nextVis);
+      }
     }
     titleTextRef.current = effectiveTitleText;
 
@@ -741,58 +870,72 @@ export default function QRCodesPage() {
         title: activeTab === "custom" || !courseName ? labelPart : `${courseName} — ${labelPart}`,
         tab: activeTab,
         data: activeTab === "custom" ? { url: results[0].url } : { type: surveyType, values: { ...surveyValues }, urls: Object.fromEntries(results.map((r) => [r.id, r.url])) },
-        customization: { ...cust, logo: logoFile, visualSettings: { ...visual } },
+        customization: { ...custRef.current, logo: logoFileRef.current, visualSettings: { ...visualRef.current } },
         isFavorite: false, timestamp: new Date().toISOString(),
       };
       saveHistory(histItem);
     });
   }
 
-  async function renderQR(id: string, data: string) {
-    const container = document.getElementById(`qrCode_${id}`);
-    if (!container || !window.QRCodeStyling) return;
-    container.innerHTML = "";
-
-    const dotsOptions: any = { type: cust.dotType };
-    if (cust.useGradient) {
+  async function renderOffscreenQrCanvas(data: string, custOverride?: Partial<QRCustomization>): Promise<HTMLCanvasElement | null> {
+    if (!window.QRCodeStyling) return null;
+    const c = { ...custRef.current, ...(custOverride || {}) };
+    const dotsOptions: any = { type: c.dotType || "square" };
+    if (c.useGradient) {
       dotsOptions.gradient = {
         type: "linear",
-        rotation: (parseFloat(cust.gradRot) * Math.PI) / 180,
-        colorStops: [{ offset: 0, color: cust.gradC1 }, { offset: 1, color: cust.gradC2 }],
+        rotation: (parseFloat(c.gradRot || "0") * Math.PI) / 180,
+        colorStops: [{ offset: 0, color: c.gradC1 || "#ff8c00" }, { offset: 1, color: c.gradC2 || "#000000" }],
       };
     } else {
-      dotsOptions.color = cust.mixed ? "#000000" : cust.fgColor;
+      dotsOptions.color = c.mixed ? "#000000" : (c.fgColor || "#000000");
     }
-
     const options = {
-      width: cust.size, height: cust.size, data,
+      type: "canvas",
+      width: c.size || 180,
+      height: c.size || 180,
+      data,
       dotsOptions,
-      backgroundOptions: { color: cust.bgColor },
+      backgroundOptions: { color: c.bgColor || "#ffffff" },
       cornersSquareOptions: {
-        color: cust.mixed ? "#ff8c00" : cust.fgColor,
-        type: cust.cornerType,
+        color: c.mixed ? "#ff8c00" : (c.fgColor || "#000000"),
+        type: c.cornerType || "square",
       },
     };
-
-    let liveCanvas: HTMLCanvasElement | null = null;
+    const scratch = document.createElement("div");
+    scratch.style.cssText = "position:fixed;left:-9999px;top:-9999px;pointer-events:none;opacity:0;";
+    document.body.appendChild(scratch);
     try {
       const inst = new window.QRCodeStyling(options);
-      qrInstancesRef.current[id] = inst;
-      await inst.append(container);
-      await new Promise((r) => requestAnimationFrame(() => r(null)));
-      liveCanvas = container.querySelector("canvas") as HTMLCanvasElement | null;
+      inst.append(scratch);
+      if ((inst as any)._canvasDrawingPromise) await (inst as any)._canvasDrawingPromise;
+      for (let i = 0; i < 12; i++) {
+        const live = scratch.querySelector("canvas") as HTMLCanvasElement | null;
+        if (live && live.width > 0) {
+          const clone = document.createElement("canvas");
+          clone.width = live.width;
+          clone.height = live.height;
+          clone.getContext("2d")!.drawImage(live, 0, 0);
+          return clone;
+        }
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+      }
+      return null;
     } catch (e) {
       console.error("QR render failed:", e);
+      return null;
+    } finally {
+      scratch.remove();
     }
-    if (!liveCanvas) return;
+  }
 
-    const clone = document.createElement("canvas");
-    clone.width = liveCanvas.width;
-    clone.height = liveCanvas.height;
-    clone.getContext("2d")!.drawImage(liveCanvas, 0, 0);
+  async function renderQR(id: string, data: string) {
+    const clone = await renderOffscreenQrCanvas(data);
+    if (!clone) {
+      toast.error("QR render failed. Check console.");
+      return;
+    }
     qrCanvasRef.current[id] = clone;
-
-    applyVisualEnhancements(id);
   }
 
   async function verifyQR(id: string, originalUrl: string) {
@@ -827,7 +970,7 @@ export default function QRCodesPage() {
 
   function getEffectiveTitleLines(id: string): string[] {
     const results = qrResultsRef.current.length ? qrResultsRef.current : qrResults;
-    const base = (titleTextRef.current ?? visual.titleText ?? "").trim();
+    const base = (visualRef.current.titleText || "").trim();
     const lines: string[] = [];
     if (base) lines.push(base);
     if (results.length > 1) {
@@ -839,150 +982,15 @@ export default function QRCodesPage() {
     return lines;
   }
 
-  function applyVisualEnhancements(id: string) {
-    const qrContainer = document.getElementById(`qrCode_${id}`);
-    if (!qrContainer) return;
-    const canvas = qrContainer.querySelector("canvas");
-    if (!canvas) return;
-
-    const oldWrapper = qrContainer.querySelector(".qr-wrapper") as HTMLElement | null;
-    if (oldWrapper) {
-      qrContainer.insertBefore(canvas, oldWrapper);
-      oldWrapper.remove();
-    }
-
-    const badgeReserve = (visual.badge && visual.badge !== "none")
-      ? Math.ceil(visual.badgeSize / 3) + 4
-      : 0;
-
-    const wrapper = document.createElement("div");
-    wrapper.className = "qr-wrapper";
-    wrapper.style.cssText = `
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: ${10 + badgeReserve}px;
-      background: white;
-      width: fit-content;
-      box-sizing: content-box;
-    `;
-    qrContainer.appendChild(wrapper);
-
-    const frameBox = document.createElement("div");
-    frameBox.className = "qr-frame-box";
-    frameBox.style.cssText = `
-      position: relative;
-      display: inline-block;
-      line-height: 0;
-      box-sizing: content-box;
-      padding: ${visual.frame !== "none" ? visual.framePadding + "px" : "0"};
-      background: white;
-    `;
-    switch (visual.frame) {
-      case "simple":   frameBox.style.border = "3px solid #333"; frameBox.style.borderRadius = "8px"; break;
-      case "rounded":  frameBox.style.border = "3px solid #333"; frameBox.style.borderRadius = "20px"; break;
-      case "shadow":   frameBox.style.border = "2px solid #ddd"; frameBox.style.borderRadius = "8px"; frameBox.style.boxShadow = "0 8px 25px rgba(0,0,0,0.15)"; break;
-      case "orange":   frameBox.style.border = "4px solid #ff8c00"; frameBox.style.borderRadius = "8px"; frameBox.style.boxShadow = "0 4px 15px rgba(255, 140, 0, 0.3)"; break;
-      case "gradient": frameBox.style.border = "4px solid"; frameBox.style.borderImage = "linear-gradient(45deg, #ff8c00, #ff6b35) 1"; frameBox.style.borderRadius = "8px"; break;
-    }
-    frameBox.appendChild(canvas);
-
-    const flowText = (text: string, size: number, color: string, font: string, bold: boolean) => {
-      const el = document.createElement("div");
-      el.className = "qr-enhancement";
-      el.textContent = text;
-      el.style.cssText = `
-        font-family: ${font};
-        font-size: ${size}px;
-        font-weight: ${bold ? "bold" : "normal"};
-        color: ${color};
-        text-align: center;
-        line-height: 1.25;
-        max-width: ${cust.size + visual.framePadding * 2 + 40}px;
-        word-wrap: break-word;
-        padding: 0;
-      `;
-      return el;
-    };
-
-    const titleLines = getEffectiveTitleLines(id);
-    const titleAbove = titleLines.length > 0 && visual.titlePosition === "above";
-    const titleBelow = titleLines.length > 0 && visual.titlePosition === "below";
-
-    const appendTitleLines = () => {
-      titleLines.forEach((line, i) => {
-        wrapper.appendChild(flowText(
-          line,
-          i === 0 ? visual.titleSize : Math.round(visual.titleSize * 0.75),
-          visual.titleColor, visual.titleFontStyle,
-          i === 0 ? visual.titleBold : false,
-        ));
-      });
-    };
-
-    if (titleAbove) appendTitleLines();
-    if (visual.topText) {
-      wrapper.appendChild(flowText(visual.topText, visual.textSize, visual.textColor, visual.fontStyle, true));
-    }
-
-    wrapper.appendChild(frameBox);
-
-    if (visual.bottomText) {
-      wrapper.appendChild(flowText(visual.bottomText, visual.textSize, visual.textColor, visual.fontStyle, true));
-    }
-    if (titleBelow) appendTitleLines();
-
-    if (visual.badge && visual.badge !== "none") {
-      const badgeEl = document.createElement("div");
-      badgeEl.className = "qr-enhancement";
-      const sz = visual.badgeSize;
-      badgeEl.innerHTML = BADGE_ICONS[visual.badge] || "";
-      badgeEl.style.cssText = `
-        position: absolute;
-        top: -${sz / 3}px; right: -${sz / 3}px;
-        width: ${sz}px; height: ${sz}px;
-        border-radius: 50%;
-        background: #ff8c00;
-        display: flex; align-items: center; justify-content: center;
-        font-size: ${sz * 0.6}px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.2);
-        border: 2px solid white;
-        line-height: 1;
-      `;
-      frameBox.appendChild(badgeEl);
-    }
-
-    if (logoFile && visual.logoPos && visual.logoPos !== "center") {
-      const sizePx = (cust.size * (visual.logoSize / 100));
-      const logoImg = document.createElement("img");
-      logoImg.src = logoFile;
-      logoImg.className = "qr-enhancement";
-      const inset = `${visual.framePadding + 4}px`;
-      logoImg.style.cssText = `
-        position: absolute;
-        width: ${sizePx}px;
-        height: ${sizePx}px;
-        object-fit: contain;
-        background: white;
-        padding: 2px;
-        border-radius: 4px;
-        ${visual.logoPos === "top-left" ? `top: ${inset}; left: ${inset};` : ""}
-        ${visual.logoPos === "top-right" ? `top: ${inset}; right: ${inset};` : ""}
-        ${visual.logoPos === "bottom-left" ? `bottom: ${inset}; left: ${inset};` : ""}
-        ${visual.logoPos === "bottom-right" ? `bottom: ${inset}; right: ${inset};` : ""}
-      `;
-      frameBox.appendChild(logoImg);
-    }
-  }
-
   /* ── Downloads ─────────────────────────────────────────────── */
 
   function composeSVG(id: string): { svg: string; width: number; height: number } | null {
     const qrContainer = document.getElementById(`qrCode_${id}`);
-    if (!qrContainer) return null;
-    const srcCanvas = qrContainer.querySelector("canvas") as HTMLCanvasElement | null;
-    const srcSvg = qrContainer.querySelector("svg") as SVGSVGElement | null;
+    const srcCanvas =
+      qrCanvasRef.current[id]
+      || (qrContainer?.querySelector("canvas") as HTMLCanvasElement | null)
+      || null;
+    const srcSvg = qrContainer?.querySelector("svg") as SVGSVGElement | null;
     let qrDataUrl = "";
     if (srcCanvas) {
       try { qrDataUrl = srcCanvas.toDataURL("image/png"); } catch { return null; }
@@ -993,32 +1001,35 @@ export default function QRCodesPage() {
       return null;
     }
 
-    const qrSize = cust.size;
-    const framePad = visual.frame !== "none" ? visual.framePadding : 0;
-    const frameBorder = visual.frame === "none" ? 0
-                       : visual.frame === "orange" || visual.frame === "gradient" ? 4 : 3;
-    const outerGap = 16;
+    const curCust = custRef.current;
+    const curVis = visualRef.current;
+    const qrSize = curCust.size;
+    const framePad = curVis.frame !== "none" ? curVis.framePadding : 0;
+    const frameBorder = curVis.frame === "none" ? 0
+                       : curVis.frame === "orange" || curVis.frame === "gradient" ? 4 : 3;
+    const outerGap = 24;
     const lineGap = 4;
-    const blockGap = 12;
+    const blockGap = 10;
 
     const titleLines = getEffectiveTitleLines(id);
-    const titleAbove = titleLines.length > 0 && visual.titlePosition === "above";
-    const titleBelow = titleLines.length > 0 && visual.titlePosition === "below";
+    const titleAbove = titleLines.length > 0 && curVis.titlePosition === "above";
+    const titleBelow = titleLines.length > 0 && curVis.titlePosition === "below";
 
     type Block = { text: string; size: number; color: string; font: string; bold: boolean; pos: "above" | "below" };
     const blocks: Block[] = [];
     const titleBlocksFor = (pos: "above" | "below"): Block[] => titleLines.map((text, i) => ({
-      text, size: i === 0 ? visual.titleSize : Math.round(visual.titleSize * 0.75),
-      color: visual.titleColor, font: visual.titleFontStyle, bold: i === 0 ? visual.titleBold : false, pos,
+      text, size: i === 0 ? curVis.titleSize : Math.round(curVis.titleSize * 0.68),
+      color: i === 0 ? curVis.titleColor : "#FF6600",
+      font: curVis.titleFontStyle, bold: i === 0 ? curVis.titleBold : true, pos,
     }));
     if (titleAbove)        blocks.push(...titleBlocksFor("above"));
-    if (visual.topText)    blocks.push({ text: visual.topText, size: visual.textSize, color: visual.textColor, font: visual.fontStyle, bold: true, pos: "above" });
-    if (visual.bottomText) blocks.push({ text: visual.bottomText, size: visual.textSize, color: visual.textColor, font: visual.fontStyle, bold: true, pos: "below" });
+    if (curVis.topText)    blocks.push({ text: curVis.topText, size: curVis.textSize, color: curVis.textColor, font: curVis.fontStyle, bold: true, pos: "above" });
+    if (curVis.bottomText) blocks.push({ text: curVis.bottomText, size: curVis.textSize, color: curVis.textColor, font: curVis.fontStyle, bold: true, pos: "below" });
     if (titleBelow)        blocks.push(...titleBlocksFor("below"));
 
     const scratch = document.createElement("canvas").getContext("2d")!;
-    const maxTextWidth = qrSize + framePad * 2 + 20;
-    function wrap(b: Block): string[] {
+    const maxTextWidth = Math.max(qrSize + framePad * 2 + 160, 360);
+    function wrap(b: Block): { lines: string[]; maxW: number } {
       scratch.font = `${b.bold ? "bold " : ""}${b.size}px ${b.font}`;
       const words = b.text.split(/\s+/);
       const lines: string[] = [];
@@ -1029,25 +1040,28 @@ export default function QRCodesPage() {
         else { if (cur) lines.push(cur); cur = w; }
       }
       if (cur) lines.push(cur);
-      return lines.length ? lines : [b.text];
+      const finalLines = lines.length ? lines : [b.text];
+      const maxW = finalLines.reduce((m, l) => Math.max(m, scratch.measureText(l).width), 0);
+      return { lines: finalLines, maxW };
     }
 
     const wrapped = blocks.map((b) => {
-      const lines = wrap(b);
-      const h = lines.length * b.size * 1.25 + (lines.length - 1) * lineGap;
-      return { ...b, lines, height: h };
+      const { lines, maxW } = wrap(b);
+      const h = lines.length * b.size * 1.22 + (lines.length - 1) * lineGap;
+      return { ...b, lines, maxW, height: h };
     });
     const above = wrapped.filter((b) => b.pos === "above");
     const below = wrapped.filter((b) => b.pos === "below");
     const aboveH = above.reduce((s, b) => s + b.height + blockGap, 0);
     const belowH = below.reduce((s, b) => s + b.height + blockGap, 0);
 
-    const badgeOn = visual.badge && visual.badge !== "none";
-    const badgeReserve = badgeOn ? Math.ceil(visual.badgeSize / 3) + 6 : 0;
+    const badgeOn = curVis.badge && curVis.badge !== "none";
+    const badgeReserve = badgeOn ? Math.ceil(curVis.badgeSize / 3) + 6 : 0;
 
     const frameW = qrSize + framePad * 2 + frameBorder * 2;
     const frameH = qrSize + framePad * 2 + frameBorder * 2;
-    const totalW = frameW + outerGap * 2 + badgeReserve * 2;
+    const widestText = Math.ceil(wrapped.reduce((m, b) => Math.max(m, b.maxW), 0));
+    const totalW = Math.max(frameW, widestText) + outerGap * 2 + badgeReserve * 2;
     const totalH = aboveH + frameH + belowH + outerGap * 2 + badgeReserve;
 
     const frameX = (totalW - frameW) / 2;
@@ -1067,14 +1081,14 @@ export default function QRCodesPage() {
     }
 
     const frameY = cursorY;
-    if (visual.frame !== "none") {
-      const r = visual.frame === "rounded" ? 20 : 8;
+    if (curVis.frame !== "none") {
+      const r = curVis.frame === "rounded" ? 20 : 8;
       let strokeAttrs = "";
       let gradientDef = "";
-      if (visual.frame === "simple" || visual.frame === "rounded") strokeAttrs = `stroke="#333333"`;
-      if (visual.frame === "shadow")  strokeAttrs = `stroke="#dddddd"`;
-      if (visual.frame === "orange")  strokeAttrs = `stroke="#ff8c00"`;
-      if (visual.frame === "gradient") {
+      if (curVis.frame === "simple" || curVis.frame === "rounded") strokeAttrs = `stroke="#333333"`;
+      if (curVis.frame === "shadow")  strokeAttrs = `stroke="#dddddd"`;
+      if (curVis.frame === "orange")  strokeAttrs = `stroke="#ff8c00"`;
+      if (curVis.frame === "gradient") {
         gradientDef = `<defs><linearGradient id="fg_${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff8c00"/><stop offset="100%" stop-color="#ff6b35"/></linearGradient></defs>`;
         strokeAttrs = `stroke="url(#fg_${id})"`;
       }
@@ -1087,12 +1101,12 @@ export default function QRCodesPage() {
     parts.push(`<image href="${qrDataUrl}" x="${qrX}" y="${qrY}" width="${qrSize}" height="${qrSize}"/>`);
 
     if (badgeOn) {
-      const sz = visual.badgeSize;
+      const sz = curVis.badgeSize;
       const bx = frameX + frameW - sz / 3;
       const by = frameY + sz / 3;
       parts.push(`<circle cx="${bx}" cy="${by}" r="${sz / 2 + 2}" fill="#ffffff"/>`);
       parts.push(`<circle cx="${bx}" cy="${by}" r="${sz / 2}" fill="#ff8c00"/>`);
-      parts.push(`<text x="${bx}" y="${by + sz * 0.22}" font-family="Arial" font-size="${Math.floor(sz * 0.6)}" fill="#ffffff" text-anchor="middle">${xmlEsc(BADGE_ICONS[visual.badge] || "")}</text>`);
+      parts.push(`<text x="${bx}" y="${by + sz * 0.22}" font-family="Arial" font-size="${Math.floor(sz * 0.6)}" fill="#ffffff" text-anchor="middle">${xmlEsc(BADGE_ICONS[curVis.badge] || "")}</text>`);
     }
 
     cursorY = frameY + frameH + blockGap;
@@ -1108,21 +1122,22 @@ export default function QRCodesPage() {
     return { svg: parts.join(""), width: totalW, height: totalH };
   }
 
-  async function swapInComposedCanvas(id: string) {
+  async function swapInComposedCanvas(id: string, batchId?: number) {
     const container = document.getElementById(`qrCode_${id}`);
     if (!container) return;
-    const canvasAtStart = container.querySelector("canvas");
 
     const dataUrl = await getCapturedImage(id);
     if (!dataUrl) return;
-
-    if (canvasAtStart && container.querySelector("canvas") !== canvasAtStart) return;
+    if (batchId !== undefined && batchId !== renderBatchRef.current) return;
     if (!container.isConnected) return;
 
     await new Promise<void>((resolve) => {
       const img = new Image();
       img.onload = () => {
-        if (!container.isConnected) { resolve(); return; }
+        if (!container.isConnected || (batchId !== undefined && batchId !== renderBatchRef.current)) {
+          resolve();
+          return;
+        }
         container.innerHTML = "";
         img.style.maxWidth = "100%";
         img.style.height = "auto";
@@ -1138,40 +1153,44 @@ export default function QRCodesPage() {
 
   async function getCapturedImage(id: string): Promise<string | null> {
     const qrContainer = document.getElementById(`qrCode_${id}`);
-    if (!qrContainer) { toast.error("QR container missing"); return null; }
     const srcCanvas =
-      (qrContainer.querySelector("canvas") as HTMLCanvasElement | null)
-      || qrCanvasRef.current[id]
+      qrCanvasRef.current[id]
+      || (qrContainer?.querySelector("canvas") as HTMLCanvasElement | null)
       || null;
     if (!srcCanvas) { toast.error("QR canvas missing"); return null; }
 
-    const qrSize = cust.size;
-    const framePad = visual.frame !== "none" ? visual.framePadding : 0;
-    const frameBorder = visual.frame === "none" ? 0
-                       : visual.frame === "orange" || visual.frame === "gradient" ? 4 : 3;
-    const outerGap = 16;
+    const curCust = custRef.current;
+    const curVis = visualRef.current;
+    const curLogo = logoFileRef.current;
+
+    const qrSize = curCust.size;
+    const framePad = curVis.frame !== "none" ? curVis.framePadding : 0;
+    const frameBorder = curVis.frame === "none" ? 0
+                       : curVis.frame === "orange" || curVis.frame === "gradient" ? 4 : 3;
+    const outerGap = 24;
     const lineGap = 4;
-    const blockGap = 12;
-    const scale = 3;
+    const blockGap = 10;
+    const scale = 1.5;
 
     const titleLines = getEffectiveTitleLines(id);
-    const titleAbove = titleLines.length > 0 && visual.titlePosition === "above";
-    const titleBelow = titleLines.length > 0 && visual.titlePosition === "below";
+    const titleAbove = titleLines.length > 0 && curVis.titlePosition === "above";
+    const titleBelow = titleLines.length > 0 && curVis.titlePosition === "below";
 
     type Block = { text: string; size: number; color: string; font: string; bold: boolean; pos: "above" | "below" };
     const blocks: Block[] = [];
     const titleBlocksFor = (pos: "above" | "below"): Block[] => titleLines.map((text, i) => ({
-      text, size: i === 0 ? visual.titleSize : Math.round(visual.titleSize * 0.75),
-      color: visual.titleColor, font: visual.titleFontStyle, bold: i === 0 ? visual.titleBold : false, pos,
+      text, size: i === 0 ? curVis.titleSize : Math.round(curVis.titleSize * 0.68),
+      color: i === 0 ? curVis.titleColor : "#FF6600",
+      font: curVis.titleFontStyle, bold: i === 0 ? curVis.titleBold : true, pos,
     }));
     if (titleAbove)        blocks.push(...titleBlocksFor("above"));
-    if (visual.topText)    blocks.push({ text: visual.topText, size: visual.textSize, color: visual.textColor, font: visual.fontStyle, bold: true, pos: "above" });
-    if (visual.bottomText) blocks.push({ text: visual.bottomText, size: visual.textSize, color: visual.textColor, font: visual.fontStyle, bold: true, pos: "below" });
+    if (curVis.topText)    blocks.push({ text: curVis.topText, size: curVis.textSize, color: curVis.textColor, font: curVis.fontStyle, bold: true, pos: "above" });
+    if (curVis.bottomText) blocks.push({ text: curVis.bottomText, size: curVis.textSize, color: curVis.textColor, font: curVis.fontStyle, bold: true, pos: "below" });
     if (titleBelow)        blocks.push(...titleBlocksFor("below"));
 
     const measure = document.createElement("canvas").getContext("2d")!;
-    const maxTextWidth = qrSize + framePad * 2 + 20;
-    function wrap(b: Block): string[] {
+    const maxTextWidth = Math.max(qrSize + framePad * 2 + 160, 360);
+    function wrap(b: Block): { lines: string[]; maxW: number } {
       measure.font = `${b.bold ? "bold " : ""}${b.size}px ${b.font}`;
       const words = b.text.split(/\s+/);
       const lines: string[] = [];
@@ -1182,25 +1201,28 @@ export default function QRCodesPage() {
         else { if (cur) lines.push(cur); cur = w; }
       }
       if (cur) lines.push(cur);
-      return lines.length ? lines : [b.text];
+      const finalLines = lines.length ? lines : [b.text];
+      const maxW = finalLines.reduce((m, l) => Math.max(m, measure.measureText(l).width), 0);
+      return { lines: finalLines, maxW };
     }
     const wrapped = blocks.map((b) => {
-      const lines = wrap(b);
-      const lineH = b.size * 1.25;
+      const { lines, maxW } = wrap(b);
+      const lineH = b.size * 1.22;
       const h = lines.length * lineH + (lines.length - 1) * lineGap;
-      return { ...b, lines, height: h, lineH };
+      return { ...b, lines, maxW, height: h, lineH };
     });
     const above = wrapped.filter((b) => b.pos === "above");
     const below = wrapped.filter((b) => b.pos === "below");
     const aboveH = above.reduce((s, b) => s + b.height + blockGap, 0);
     const belowH = below.reduce((s, b) => s + b.height + blockGap, 0);
 
-    const badgeOn = visual.badge && visual.badge !== "none";
-    const badgeReserve = badgeOn ? Math.ceil(visual.badgeSize / 3) + 6 : 0;
+    const badgeOn = curVis.badge && curVis.badge !== "none";
+    const badgeReserve = badgeOn ? Math.ceil(curVis.badgeSize / 3) + 6 : 0;
 
     const frameW = qrSize + framePad * 2 + frameBorder * 2;
     const frameH = qrSize + framePad * 2 + frameBorder * 2;
-    const totalW = frameW + outerGap * 2 + badgeReserve * 2;
+    const widestText = Math.ceil(wrapped.reduce((m, b) => Math.max(m, b.maxW), 0));
+    const totalW = Math.max(frameW, widestText) + outerGap * 2 + badgeReserve * 2;
     const totalH = aboveH + frameH + belowH + outerGap * 2 + badgeReserve;
 
     const out = document.createElement("canvas");
@@ -1237,16 +1259,16 @@ export default function QRCodesPage() {
       ctx.arcTo(x,     yy,     x + w, yy,     r);
       ctx.closePath();
     }
-    if (visual.frame !== "none") {
-      const r = visual.frame === "rounded" ? 20 : 8;
+    if (curVis.frame !== "none") {
+      const r = curVis.frame === "rounded" ? 20 : 8;
       ctx.fillStyle = "#ffffff";
       roundedPath(frameX, frameY, frameW, frameH, r);
       ctx.fill();
       ctx.lineWidth = frameBorder;
-      if (visual.frame === "simple" || visual.frame === "rounded") ctx.strokeStyle = "#333333";
-      else if (visual.frame === "shadow")  ctx.strokeStyle = "#dddddd";
-      else if (visual.frame === "orange")  ctx.strokeStyle = "#ff8c00";
-      else if (visual.frame === "gradient") {
+      if (curVis.frame === "simple" || curVis.frame === "rounded") ctx.strokeStyle = "#333333";
+      else if (curVis.frame === "shadow")  ctx.strokeStyle = "#dddddd";
+      else if (curVis.frame === "orange")  ctx.strokeStyle = "#ff8c00";
+      else if (curVis.frame === "gradient") {
         const g = ctx.createLinearGradient(frameX, frameY, frameX + frameW, frameY + frameH);
         g.addColorStop(0, "#ff8c00"); g.addColorStop(1, "#ff6b35");
         ctx.strokeStyle = g;
@@ -1266,10 +1288,10 @@ export default function QRCodesPage() {
       return null;
     }
 
-    if (logoFile) {
-      const sizePx = qrSize * (visual.logoSize / 100);
+    if (curLogo) {
+      const sizePx = qrSize * (curVis.logoSize / 100);
       const inset = 8;
-      const pos = visual.logoPos || "center";
+      const pos = curVis.logoPos || "center";
       let lx: number, ly: number;
       if (pos === "center") {
         lx = qrX + (qrSize - sizePx) / 2;
@@ -1289,7 +1311,7 @@ export default function QRCodesPage() {
           const im = new Image();
           im.onload = () => resolve(im);
           im.onerror = () => reject(new Error("logo load failed"));
-          im.src = logoFile;
+          im.src = curLogo;
         });
         const pad = 6;
         ctx.fillStyle = "#ffffff";
@@ -1302,7 +1324,7 @@ export default function QRCodesPage() {
     }
 
     if (badgeOn) {
-      const sz = visual.badgeSize;
+      const sz = curVis.badgeSize;
       const bx = frameX + frameW - sz / 3;
       const by = frameY + sz / 3;
       ctx.beginPath(); ctx.arc(bx, by, sz / 2 + 2, 0, Math.PI * 2);
@@ -1313,7 +1335,7 @@ export default function QRCodesPage() {
       ctx.font = `${Math.floor(sz * 0.6)}px Arial`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.fillText(BADGE_ICONS[visual.badge] || "", bx, by + 1);
+      ctx.fillText(BADGE_ICONS[curVis.badge] || "", bx, by + 1);
     }
 
     y = frameY + frameH + blockGap;
@@ -1331,7 +1353,7 @@ export default function QRCodesPage() {
     }
 
     try {
-      return out.toDataURL("image/png");
+      return injectPngDpi(out.toDataURL("image/png"), 150);
     } catch (e) {
       console.error("toDataURL failed:", e);
       toast.error("Canvas tainted — try removing the logo");
@@ -1339,13 +1361,267 @@ export default function QRCodesPage() {
     }
   }
 
+  function exportBaseName(id?: string): string {
+    const course = (surveyValues.CourseName || visualRef.current.titleText || "").trim();
+    const label = id === "attendance_qr" ? "Attendance"
+      : id === "evaluation_qr" ? "Evaluation"
+      : id ? (qrResults.find((r) => r.id === id)?.title || id) : "Combined";
+    return course ? `${safeFileName(course)}_${safeFileName(label)}` : `QRCode_${safeFileName(label)}_${Date.now()}`;
+  }
+
+  async function renderMobileMockupDataUrl(opts: {
+    id?: string;
+    srcCanvasOverride?: HTMLCanvasElement | null;
+    custOverride?: Partial<QRCustomization>;
+    stepBadge: string;
+    screenTitle: string;
+    screenSub: string;
+    accent: string;
+    courseName?: string;
+  }): Promise<string | null> {
+    const qrContainer = opts.id ? document.getElementById(`qrCode_${opts.id}`) : null;
+    const srcCanvas =
+      opts.srcCanvasOverride
+      || (opts.id ? qrCanvasRef.current[opts.id] : null)
+      || (qrContainer?.querySelector("canvas") as HTMLCanvasElement | null)
+      || null;
+    if (!srcCanvas) { toast.error("QR canvas missing"); return null; }
+
+    const W = 300;
+    const H = 480;
+    const scale = 3.5;
+    const out = document.createElement("canvas");
+    out.width = W * scale;
+    out.height = H * scale;
+    const ctx = out.getContext("2d")!;
+    ctx.scale(scale, scale);
+
+    const rrect = (x: number, y: number, w: number, h: number, r: number) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
+
+    ctx.fillStyle = "#334155";
+    rrect(15, 96, 4, 28, 2); ctx.fill();
+    rrect(15, 132, 4, 28, 2); ctx.fill();
+    rrect(281, 112, 4, 38, 2); ctx.fill();
+
+    ctx.save();
+    ctx.shadowColor = "rgba(14, 40, 65, 0.18)";
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 8;
+    ctx.fillStyle = "#1E293B";
+    rrect(18, 10, 264, 448, 38);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.strokeStyle = "#475569";
+    ctx.lineWidth = 1.5;
+    rrect(18.75, 10.75, 262.5, 446.5, 37.5);
+    ctx.stroke();
+
+    ctx.fillStyle = "#0F172A";
+    rrect(22, 14, 256, 440, 34);
+    ctx.fill();
+
+    ctx.save();
+    rrect(28, 20, 244, 428, 29);
+    ctx.clip();
+
+    ctx.fillStyle = "#F8FAFC";
+    ctx.fillRect(28, 20, 244, 428);
+
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(28, 20, 244, 30);
+    ctx.fillStyle = "#0F172A";
+    ctx.font = "bold 10.5px Arial";
+    ctx.textAlign = "left";
+    ctx.textBaseline = "middle";
+    ctx.fillText("9:41", 44, 36);
+
+    rrect(116, 26, 68, 16, 8);
+    ctx.fill();
+    ctx.fillStyle = "#1E293B";
+    ctx.beginPath(); ctx.arc(172, 34, 3, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = "#0F172A";
+    for (let i = 0; i < 4; i++) {
+      const bh = 3 + i * 2;
+      ctx.fillRect(218 + i * 4, 40 - bh, 2.5, bh);
+    }
+    ctx.strokeStyle = "#0F172A";
+    ctx.lineWidth = 1.2;
+    rrect(239, 31, 16, 9, 2);
+    ctx.stroke();
+    ctx.fillRect(241, 33, 11, 5);
+    ctx.fillRect(256, 33.5, 1.5, 4);
+
+    ctx.fillStyle = opts.accent;
+    ctx.fillRect(28, 50, 244, 36);
+    ctx.fillStyle = "#FF6600";
+    rrect(40, 58, 20, 20, 3);
+    ctx.fill();
+    if (opts.accent.toUpperCase() === "#FF6600") {
+      ctx.strokeStyle = "#FFFFFF";
+      ctx.lineWidth = 1.2;
+      rrect(40, 58, 20, 20, 3);
+      ctx.stroke();
+    }
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 4.8px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("orange", 50, 74);
+
+    ctx.font = "bold 12px Arial";
+    ctx.textAlign = "left";
+    ctx.fillText("Orange MSurvey", 67, 68.5);
+
+    ctx.fillStyle = "rgba(255,255,255,0.2)";
+    rrect(218, 60, 42, 16, 8);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 8.5px Arial";
+    ctx.textAlign = "center";
+    ctx.fillText("LIVE", 239, 68.5);
+
+    const isOrange = opts.accent.toUpperCase() === "#FF6600";
+    ctx.fillStyle = isOrange ? "#FFF1E6" : "#E8EEF5";
+    rrect(74, 96, 152, 19, 9.5);
+    ctx.fill();
+    ctx.fillStyle = opts.accent;
+    ctx.font = "bold 9px Arial";
+    ctx.fillText(opts.stepBadge, 150, 106);
+
+    ctx.fillStyle = "#0F172A";
+    ctx.font = "bold 17px Arial";
+    ctx.fillText(opts.screenTitle, 150, 130);
+    ctx.fillStyle = "#64748B";
+    ctx.font = "10.5px Arial";
+    ctx.fillText(opts.screenSub, 150, 147);
+
+    ctx.save();
+    ctx.shadowColor = "rgba(15, 23, 42, 0.08)";
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 4;
+    ctx.fillStyle = "#FFFFFF";
+    rrect(44, 160, 212, 224, 18);
+    ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = "#E2E8F0";
+    ctx.lineWidth = 1;
+    rrect(44, 160, 212, 224, 18);
+    ctx.stroke();
+
+    const qrBox = 166;
+    const qx = (W - qrBox) / 2;
+    const qy = 176;
+    const bPad = 7;
+    const arm = 16;
+    ctx.strokeStyle = opts.accent;
+    ctx.lineWidth = 2.8;
+    ctx.lineCap = "round";
+    const corners: [number, number, number, number][] = [
+      [qx - bPad, qy - bPad, 1, 1],
+      [qx + qrBox + bPad, qy - bPad, -1, 1],
+      [qx - bPad, qy + qrBox + bPad, 1, -1],
+      [qx + qrBox + bPad, qy + qrBox + bPad, -1, -1],
+    ];
+    for (const [cx, cy, dx, dy] of corners) {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy + dy * arm);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx + dx * arm, cy);
+      ctx.stroke();
+    }
+
+    const effCust = { ...custRef.current, ...(opts.custOverride || {}) };
+    const effLogo = opts.custOverride !== undefined ? (opts.custOverride.logo ?? null) : logoFileRef.current;
+    const effLogoSize = opts.custOverride?.visualSettings?.logoSize ?? visualRef.current.logoSize;
+    ctx.fillStyle = effCust.bgColor || "#FFFFFF";
+    ctx.fillRect(qx, qy, qrBox, qrBox);
+    ctx.drawImage(srcCanvas, qx, qy, qrBox, qrBox);
+
+    if (effLogo) {
+      try {
+        const logoImg = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error("logo load failed"));
+          im.src = effLogo;
+        });
+        const lSz = qrBox * (effLogoSize / 100);
+        const lx = qx + (qrBox - lSz) / 2;
+        const ly = qy + (qrBox - lSz) / 2;
+        ctx.fillStyle = "#FFFFFF";
+        rrect(lx - 4, ly - 4, lSz + 8, lSz + 8, 5);
+        ctx.fill();
+        ctx.drawImage(logoImg, lx, ly, lSz, lSz);
+      } catch {}
+    }
+
+    const cap = (opts.courseName || "msurvey.orange.com").trim();
+    ctx.font = "bold 9.5px Arial";
+    let shortCap = cap;
+    while (shortCap.length > 6 && ctx.measureText(shortCap).width > 188) {
+      shortCap = shortCap.slice(0, -2).trimEnd() + "…";
+    }
+    ctx.fillStyle = "#475569";
+    ctx.fillText(shortCap, 150, 368);
+
+    ctx.fillStyle = opts.accent;
+    rrect(52, 396, 196, 28, 14);
+    ctx.fill();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.font = "bold 10.5px Arial";
+    ctx.fillText("Open Camera & Scan QR", 150, 410.5);
+
+    ctx.fillStyle = "#CBD5E1";
+    rrect(112, 436, 76, 4, 2);
+    ctx.fill();
+
+    ctx.restore();
+    return out.toDataURL("image/png");
+  }
+
+  function addSlideChrome(slide: any, pptx: any, courseTitle: string, subtitleLine: string) {
+    slide.background = { color: "FFFFFF" };
+    slide.addShape(pptx.ShapeType.rect, { x: 0, y: 0, w: 10.0, h: 0.08, fill: { color: "FF6600" }, line: { color: "FF6600", width: 0 } });
+    slide.addShape(pptx.ShapeType.rect, { x: 0.42, y: 0.22, w: 0.40, h: 0.40, fill: { color: "FF6600" }, line: { color: "FF6600", width: 0 } });
+    slide.addText("orange", { x: 0.42, y: 0.44, w: 0.40, h: 0.16, fontSize: 6.5, bold: true, color: "FFFFFF", align: "center" });
+    slide.addText("ORANGE EGYPT  ·  LEARNING & DEVELOPMENT", {
+      x: 0.9, y: 0.17, w: 8.2, h: 0.22, fontSize: 9, bold: true, color: "FF6600", align: "center", charSpacing: 1.5,
+    });
+    const titlePt = courseTitle.length > 55 ? 19 : courseTitle.length > 36 ? 23 : 27;
+    slide.addText(courseTitle, {
+      x: 0.9, y: 0.39, w: 8.2, h: 0.52, fontSize: titlePt, bold: true, color: "0E2841", align: "center", valign: "middle",
+    });
+    if (subtitleLine) {
+      slide.addText(subtitleLine, {
+        x: 0.9, y: 0.91, w: 8.2, h: 0.22, fontSize: 10, color: "64748B", align: "center",
+      });
+    }
+    slide.addText("Point your mobile camera at the screen above to open MSurvey", {
+      x: 0.5, y: 5.30, w: 9.0, h: 0.22, fontSize: 9, color: "94A3B8", align: "center",
+    });
+  }
+
+  function buildSessionMetaLine(vals: Record<string, string> = surveyValues): string {
+    return [
+      vals.Instructor ? `Instructor: ${vals.Instructor.trim()}` : "",
+      vals.Course_loc ? `Location: ${vals.Course_loc.trim()}` : "",
+      vals.Provider ? `Provider: ${vals.Provider.trim()}` : "",
+    ].filter(Boolean).join("   ·   ");
+  }
+
   async function downloadPNG(id: string) {
     const dataUrl = await getCapturedImage(id);
     if (!dataUrl) return;
-    const link = document.createElement("a");
-    link.download = `qr-code-${id}-${Date.now()}.png`;
-    link.href = dataUrl;
-    link.click();
+    triggerDownload(`${exportBaseName(id)}.png`, dataUrl);
   }
 
   async function downloadSVG(id: string) {
@@ -1353,59 +1629,258 @@ export default function QRCodesPage() {
     if (!composed) { toast.error("Failed to build SVG"); return; }
     const blob = new Blob([composed.svg], { type: "image/svg+xml;charset=utf-8" });
     const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.download = `qr-code-${id}-${Date.now()}.svg`;
-    link.href = url;
-    link.click();
+    triggerDownload(`${exportBaseName(id)}.svg`, url);
     URL.revokeObjectURL(url);
   }
 
-  async function downloadPPTX(id: string) {
-    const dataUrl = await getCapturedImage(id);
-    if (!dataUrl || !window.PptxGenJS) return;
-    try {
-      const pptx = new window.PptxGenJS();
-      pptx.layout = "LAYOUT_16x9";
-      const slide = pptx.addSlide();
-      slide.background = { color: "FFFFFF" };
-      const result = qrResults.find((r) => r.id === id);
-      const title = visual.titleText || result?.title || "QR Code";
-      slide.addText("Thank you!", { x: 0.5, y: 0.25, w: "90%", fontSize: 28, bold: true, align: "center", color: "333333" });
-      slide.addImage({ data: dataUrl, x: 3.5, y: 1.1, w: 3.0, h: 3.0 });
-      slide.addText(title, { x: 0.5, y: 4.4, w: "90%", fontSize: 18, bold: true, align: "center", color: "FF6600" });
-      pptx.writeFile({ fileName: `QRCode-${Date.now()}.pptx` });
-    } catch { toast.error("Failed to generate PPTX"); }
+  const roomAssetsRef = useRef<Record<string, string>>({});
+
+  async function loadPublicDataUrl(assetPath: string): Promise<string> {
+    if (roomAssetsRef.current[assetPath]) return roomAssetsRef.current[assetPath];
+    const res = await fetch(assetPath);
+    if (!res.ok) throw new Error(`Missing asset: ${assetPath}`);
+    const blob = await res.blob();
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result));
+      reader.onerror = () => reject(new Error(`Failed to read ${assetPath}`));
+      reader.readAsDataURL(blob);
+    });
+    roomAssetsRef.current[assetPath] = dataUrl;
+    return dataUrl;
+  }
+
+  async function renderRoomQrDataUrl(opts: {
+    id?: string;
+    srcCanvasOverride?: HTMLCanvasElement | null;
+    custOverride?: Partial<QRCustomization>;
+  }): Promise<string | null> {
+    const qrContainer = opts.id ? document.getElementById(`qrCode_${opts.id}`) : null;
+    const srcCanvas =
+      opts.srcCanvasOverride
+      || (opts.id ? qrCanvasRef.current[opts.id] : null)
+      || (qrContainer?.querySelector("canvas") as HTMLCanvasElement | null)
+      || null;
+    if (!srcCanvas) { toast.error("QR canvas missing"); return null; }
+
+    const size = 900;
+    const out = document.createElement("canvas");
+    out.width = size;
+    out.height = size;
+    const ctx = out.getContext("2d")!;
+    const effCust = { ...custRef.current, ...(opts.custOverride || {}) };
+    const effLogo = opts.custOverride !== undefined ? (opts.custOverride.logo ?? null) : logoFileRef.current;
+    const effLogoSize = opts.custOverride?.visualSettings?.logoSize ?? visualRef.current.logoSize;
+    ctx.fillStyle = effCust.bgColor || "#FFFFFF";
+    ctx.fillRect(0, 0, size, size);
+    ctx.drawImage(srcCanvas, 0, 0, size, size);
+
+    if (effLogo) {
+      try {
+        const logoImg = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = () => reject(new Error("logo load failed"));
+          im.src = effLogo;
+        });
+        const lSz = size * (effLogoSize / 100);
+        const lx = (size - lSz) / 2;
+        const ly = (size - lSz) / 2;
+        const pad = 16;
+        const r = 18;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.beginPath();
+        ctx.moveTo(lx - pad + r, ly - pad);
+        ctx.arcTo(lx + lSz + pad, ly - pad, lx + lSz + pad, ly + lSz + pad, r);
+        ctx.arcTo(lx + lSz + pad, ly + lSz + pad, lx - pad, ly + lSz + pad, r);
+        ctx.arcTo(lx - pad, ly + lSz + pad, lx - pad, ly - pad, r);
+        ctx.arcTo(lx - pad, ly - pad, lx + lSz + pad, ly - pad, r);
+        ctx.closePath();
+        ctx.fill();
+        ctx.drawImage(logoImg, lx, ly, lSz, lSz);
+      } catch {}
+    }
+    return out.toDataURL("image/png");
+  }
+
+  /* Real-room printed template (13.333 × 7.5 in, LAYOUT_WIDE) matching Orange Egypt L&D room sheet */
+  async function addRoomTemplateSlide(
+    pptx: any,
+    opts: {
+      qrDataUrl: string;
+      heading: string;
+      bannerLabel: string;
+      courseName: string;
+      instructor: string;
+    }
+  ) {
+    const [bgData, logoData] = await Promise.all([
+      loadPublicDataUrl("/orange-qr-room-bg.png"),
+      loadPublicDataUrl("/orange-logo.png"),
+    ]);
+
+    const slide = pptx.addSlide();
+    slide.background = { color: "FFFFFF" };
+
+    // Left: person scanning giant phone illustration (exact 7.5 × 7.5 in from room template)
+    slide.addImage({ data: bgData, x: 0.167, y: 0, w: 7.5, h: 7.5 });
+
+    // Inside phone screen: Orange logo + banner + QR inside orange viewfinder brackets + footer
+    slide.addImage({ data: logoData, x: 5.54, y: 1.05, w: 0.40, h: 0.40 });
+    slide.addShape(pptx.ShapeType.rect, {
+      x: 3.24, y: 1.52, w: 2.74, h: 0.56,
+      fill: { color: "FF7900" }, line: { color: "FF7900", width: 0 },
+    });
+    const bannerPt = opts.bannerLabel.length > 24 ? 12 : opts.bannerLabel.length > 19 ? 14.5 : 16.5;
+    slide.addText(opts.bannerLabel, {
+      x: 3.26, y: 1.52, w: 2.70, h: 0.56,
+      fontFace: "Arial", fontSize: bannerPt, bold: true, color: "FFFFFF",
+      align: "center", valign: "middle", margin: 0,
+    });
+
+    slide.addImage({ data: opts.qrDataUrl, x: 3.726, y: 2.651, w: 1.86, h: 1.86 });
+
+    slide.addText("Scan me!", {
+      x: 3.24, y: 4.74, w: 2.74, h: 0.46,
+      fontFace: "Arial", fontSize: 22, bold: true, color: "000000",
+      align: "center", valign: "middle", margin: 0,
+    });
+    slide.addText("Orange Egypt L&D", {
+      x: 3.20, y: 5.37, w: 2.83, h: 0.34,
+      fontFace: "Arial", fontSize: 15, bold: true, color: "111827",
+      align: "center", valign: "middle", margin: 0,
+    });
+    slide.addText("learnanddev-eg@orange.com", {
+      x: 3.19, y: 5.73, w: 2.85, h: 0.28,
+      fontFace: "Arial", fontSize: 10.5, bold: true, color: "D95F00",
+      align: "center", valign: "middle", margin: 0,
+    });
+
+    // Right: Welcome! / Thank you!, Training Name, Trainer Name, Orange Egypt L&D
+    slide.addText(opts.heading, {
+      x: 7.35, y: 0.85, w: 5.60, h: 1.25,
+      fontFace: "Arial", fontSize: 64, bold: true, color: "000000",
+      align: "center", valign: "middle",
+    });
+
+    const course = opts.courseName.trim();
+    if (course) {
+      const coursePt = course.length > 70 ? 22 : course.length > 45 ? 26 : course.length > 26 ? 32 : 38;
+      slide.addText(course, {
+        x: 7.35, y: 2.40, w: 5.60, h: 1.50,
+        fontFace: "Arial", fontSize: coursePt, bold: true, color: "FF7900",
+        align: "center", valign: "middle",
+      });
+    }
+
+    const trainer = opts.instructor.trim();
+    if (trainer) {
+      const trainerPt = trainer.length > 36 ? 22 : 28;
+      slide.addText(trainer, {
+        x: 7.35, y: 3.98, w: 5.60, h: 0.85,
+        fontFace: "Arial", fontSize: trainerPt, bold: true, color: "FF7900",
+        align: "center", valign: "top",
+      });
+    }
+
+    slide.addText("Orange Egypt L&D", {
+      x: 7.35, y: 5.55, w: 5.60, h: 0.65,
+      fontFace: "Arial", fontSize: 29, bold: true, color: "FF7900",
+      align: "center", valign: "middle",
+    });
   }
 
   async function downloadDualPPTX() {
     if (!window.PptxGenJS) return;
     try {
-      const att = await getCapturedImage("attendance_qr");
-      const ev = await getCapturedImage("evaluation_qr");
-      if (!att || !ev) return;
+      const courseName = (surveyValues.CourseName || visualRef.current.titleText || "").trim();
+      const instructor = (surveyValues.Instructor || "").trim();
+      const [attQr, evalQr] = await Promise.all([
+        renderRoomQrDataUrl({ id: "attendance_qr" }),
+        renderRoomQrDataUrl({ id: "evaluation_qr" }),
+      ]);
+      if (!attQr || !evalQr) return;
+
       const pptx = new window.PptxGenJS();
-      pptx.layout = "LAYOUT_16x9";
+      pptx.layout = "LAYOUT_WIDE";
 
-      const courseName = (surveyValues.CourseName || "").trim();
+      await addRoomTemplateSlide(pptx, {
+        qrDataUrl: attQr,
+        heading: "Welcome!",
+        bannerLabel: "Training Attendance",
+        courseName,
+        instructor,
+      });
+      await addRoomTemplateSlide(pptx, {
+        qrDataUrl: evalQr,
+        heading: "Thank you!",
+        bannerLabel: "Training Evaluation",
+        courseName,
+        instructor,
+      });
 
-      const s1 = pptx.addSlide();
-      s1.background = { color: "FFFFFF" };
-      s1.addText("Training Attendance", { x: 0.5, y: 0.25, w: "90%", h: 0.75, fontSize: 24, bold: true, align: "center", color: "333333" });
-      s1.addImage({ data: att, x: 3.5, y: 1.1, w: 3.0, h: 3.0 });
-      if (courseName) {
-        s1.addText(courseName, { x: 0.5, y: 4.4, w: "90%", fontSize: 18, bold: true, align: "center", color: "FF6600" });
+      const base = courseName ? `${safeFileName(courseName)}_Attendance_Evaluation` : `QRCode_Combined_${Date.now()}`;
+      pptx.writeFile({ fileName: `${base}.pptx` });
+    } catch (e) {
+      console.error("PPTX generation failed:", e);
+      toast.error("Failed to generate PPTX");
+    }
+  }
+
+  async function downloadHistoryPPTX(item: HistoryItem) {
+    if (!scriptsReady || !window.PptxGenJS) { toast.error("Libraries still loading..."); return; }
+    const parts = collectItemUrls(item);
+    if (parts.length === 0) { toast.error("No URLs found in this entry"); return; }
+
+    const vals: Record<string, string> = item.data?.values || {};
+    const courseName = (vals.CourseName || item.customization?.visualSettings?.titleText || item.title.split(" — ")[0] || "").trim();
+    const instructor = (vals.Instructor || "").trim();
+
+    try {
+      const pptx = new window.PptxGenJS();
+      pptx.layout = "LAYOUT_WIDE";
+
+      for (const p of parts) {
+        const isEval = /eval/i.test(p.label);
+        const isAtt = /attend/i.test(p.label);
+        const qrCanvas = await renderOffscreenQrCanvas(p.url, item.customization);
+        if (!qrCanvas) { toast.error(`Failed QR for ${p.label}`); return; }
+        const qrDataUrl = await renderRoomQrDataUrl({
+          srcCanvasOverride: qrCanvas,
+          custOverride: item.customization,
+        });
+        if (!qrDataUrl) return;
+
+        await addRoomTemplateSlide(pptx, {
+          qrDataUrl,
+          heading: isEval ? "Thank you!" : "Welcome!",
+          bannerLabel: isAtt ? "Training Attendance" : isEval ? "Training Evaluation" : p.label,
+          courseName,
+          instructor,
+        });
       }
 
-      const s2 = pptx.addSlide();
-      s2.background = { color: "FFFFFF" };
-      s2.addText("Training Evaluation", { x: 0.5, y: 0.25, w: "90%", h: 0.75, fontSize: 24, bold: true, align: "center", color: "333333" });
-      s2.addImage({ data: ev, x: 3.5, y: 1.1, w: 3.0, h: 3.0 });
-      if (courseName) {
-        s2.addText(courseName, { x: 0.5, y: 4.4, w: "90%", fontSize: 18, bold: true, align: "center", color: "FF6600" });
-      }
+      const suffix = parts.length > 1 ? "_Attendance_Evaluation" : "";
+      pptx.writeFile({ fileName: `${safeFileName(courseName || item.title)}${suffix}.pptx` });
+      toast.success("Downloaded PowerPoint deck");
+    } catch (e) {
+      console.error("History PPTX generation failed:", e);
+      toast.error("Failed to generate PPTX");
+    }
+  }
 
-      pptx.writeFile({ fileName: `QRCode-Dual-${Date.now()}.pptx` });
-    } catch { toast.error("Failed to generate PPTX"); }
+  async function printQR(id: string) {
+    const courseName = (surveyValues.CourseName || visualRef.current.titleText || "QR Code").trim();
+    const dataUrl = await getCapturedImage(id);
+    if (!dataUrl) return;
+    const w = window.open("", "_blank", "width=760,height=680");
+    if (!w) { toast.error("Allow pop-ups to print directly"); return; }
+    w.document.write(`<!doctype html><html><head><title>${courseName}</title><style>
+      @page { size: A4 portrait; margin: 12mm; }
+      body { margin: 0; display: flex; justify-content: center; padding-top: 18mm; background: #fff; }
+      img { max-width: 95mm; height: auto; }
+    </style></head><body><img src="${dataUrl}" alt="QR Code" /><script>window.onload=()=>{setTimeout(()=>{window.print();},150);};</script></body></html>`);
+    w.document.close();
   }
 
   async function copyToClipboard(id: string) {
@@ -1422,16 +1897,30 @@ export default function QRCodesPage() {
   /* ── Reload from history / template ───────────────────────── */
 
   function loadFromItem(item: { tab: string; data: any; customization: QRCustomization }) {
-    const c = item.customization;
-    setCust({ ...c, logo: c.logo || null });
-    setVisual({ ...c.visualSettings });
-    setLogoFile(c.logo || null);
-    titleTextRef.current = (c.visualSettings?.titleText || "").trim();
-
     const hasData = item.data && (
       (item.tab === "custom" && item.data.url) ||
       (item.tab === "survey" && item.data.type)
     );
+    const c = item.customization;
+    const nextSize = !c.size || c.size === 300 ? 180 : c.size;
+    const rawVs = c.visualSettings || DEFAULT_VISUAL;
+    const nextTitleSize = !rawVs.titleSize || rawVs.titleSize === 22 ? 30 : rawVs.titleSize;
+    const nextTitleText = hasData
+      ? ((rawVs.titleText || item.data?.values?.CourseName || "").trim())
+      : ((rawVs.titleText || "").trim() || visual.titleText);
+
+    const nextCust: QRCustomization = { ...DEFAULT_CUSTOMIZATION, ...c, size: nextSize, logo: c.logo || null };
+    const nextVis: VisualSettings = { ...DEFAULT_VISUAL, ...rawVs, titleSize: nextTitleSize, titleText: nextTitleText };
+    const nextLogo = c.logo || null;
+
+    custRef.current = nextCust;
+    visualRef.current = nextVis;
+    logoFileRef.current = nextLogo;
+    titleTextRef.current = nextTitleText;
+
+    setCust(nextCust);
+    setVisual(nextVis);
+    setLogoFile(nextLogo);
 
     if (hasData) {
       setActiveTab(item.tab as "custom" | "survey");
@@ -1479,6 +1968,8 @@ export default function QRCodesPage() {
       qrResultsRef.current = results;
       setQrResults(results);
       waitForQRContainersAndRender(results);
+    } else if (qrResults.length > 0) {
+      waitForQRContainersAndRender(qrResults);
     }
   }
 
@@ -1783,7 +2274,7 @@ export default function QRCodesPage() {
               <div>
                 <Label className="text-sm">Size</Label>
                 <div className="flex items-center gap-2 mt-1">
-                  <input type="range" min={150} max={500} value={cust.size} onChange={(e) => setCust((c) => ({ ...c, size: parseInt(e.target.value) }))} className="flex-1" />
+                  <input type="range" min={120} max={500} value={cust.size} onChange={(e) => setCust((c) => ({ ...c, size: parseInt(e.target.value) }))} className="flex-1" />
                   <span className="text-sm font-semibold text-[#FF6600] min-w-[60px]">{cust.size}px</span>
                 </div>
               </div>
@@ -1880,8 +2371,8 @@ export default function QRCodesPage() {
                       <Label className="text-sm">Size ({visual.titleSize}px)</Label>
                       <input
                         type="range"
-                        min={12}
-                        max={40}
+                        min={14}
+                        max={52}
                         value={visual.titleSize}
                         onChange={(e) => setVisual((v) => ({ ...v, titleSize: parseInt(e.target.value) }))}
                         className="w-full mt-3"
@@ -2035,7 +2526,7 @@ export default function QRCodesPage() {
                 <div className="flex flex-wrap gap-2 mt-4 justify-center">
                   <button onClick={() => downloadPNG(r.id)} className="px-3 py-2 bg-green-500 text-white text-sm rounded-lg hover:bg-green-600 transition-colors">PNG</button>
                   <button onClick={() => downloadSVG(r.id)} className="px-3 py-2 bg-green-500 text-white text-sm rounded-lg hover:bg-green-600 transition-colors">SVG</button>
-                  {qrResults.length === 1 && <button onClick={() => downloadPPTX(r.id)} className="px-3 py-2 bg-[#d44a27] text-white text-sm rounded-lg hover:bg-[#b03d20] transition-colors">PPTX</button>}
+                  <button onClick={() => printQR(r.id)} className="px-3 py-2 bg-[#0E2841] text-white text-sm rounded-lg hover:bg-[#1a3a5c] transition-colors">Print</button>
                   <button onClick={() => copyToClipboard(r.id)} className="px-3 py-2 bg-blue-500 text-white text-sm rounded-lg hover:bg-blue-600 transition-colors">Copy</button>
                 </div>
               </Card>
@@ -2043,7 +2534,7 @@ export default function QRCodesPage() {
             {qrResults.length === 2 && (
               <div className="w-full text-center">
                 <button onClick={downloadDualPPTX} className="px-6 py-3 bg-[#d44a27] text-white rounded-lg font-semibold hover:bg-[#b03d20] transition-colors shadow">
-                  Download Combined PowerPoint (Dual-Slide)
+                  Download Combined PPTX
                 </button>
               </div>
             )}
@@ -2066,44 +2557,67 @@ export default function QRCodesPage() {
               <span className="text-xs text-gray-400">{sectionsOpen.history ? "Collapse" : "Expand"}</span>
             </div>
           </div>
-          {sectionsOpen.history && (
-            <div className="p-4">
-              {(showFavOnly ? history.filter((h) => h.isFavorite) : history).length === 0 ? (
-                <p className="text-center text-gray-400 py-8 italic">No saved QR codes yet. Generated QR codes will appear here for everyone.</p>
-              ) : (
-                <div className="space-y-2 max-h-[350px] overflow-y-auto">
-                  {(showFavOnly ? history.filter((h) => h.isFavorite) : history).map((item, displayIndex) => {
-                    const realIndex = showFavOnly ? history.findIndex((h) => h.timestamp === item.timestamp) : displayIndex;
-                    return (
-                      <div key={item.id || item.timestamp || displayIndex} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
-                        <div className="min-w-0 flex-1 mr-3">
-                          <div className="font-semibold text-sm truncate text-gray-900">{item.title}</div>
-                          <div className="text-xs text-gray-500 flex flex-wrap items-center gap-x-2 mt-0.5">
-                            <span>{new Date(item.timestamp).toLocaleString()}</span>
-                            {item.userName && (
-                              <span className="inline-flex items-center gap-1 font-medium text-[#0E2841] bg-white px-1.5 py-0.5 rounded border border-gray-200">
-                                👤 {item.userName}
-                              </span>
-                            )}
+          {sectionsOpen.history && (() => {
+            const q = historySearch.trim().toLowerCase();
+            const filteredHistory = history.filter((h) => {
+              if (showFavOnly && !h.isFavorite) return false;
+              if (!q) return true;
+              const vals = h.data?.values || {};
+              const hay = [h.title, h.userName, vals.CourseName, vals.Instructor, vals.Provider, vals.Course_loc]
+                .filter(Boolean).join(" ").toLowerCase();
+              return hay.includes(q);
+            });
+            return (
+              <div className="p-4 space-y-3">
+                {dbWarning && (
+                  <div className="p-3 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 text-xs flex items-center justify-between gap-3">
+                    <span>⚠️ {dbWarning}</span>
+                    <button onClick={() => loadHistory()} className="px-2 py-1 rounded bg-amber-200 hover:bg-amber-300 font-semibold flex-shrink-0">Retry</button>
+                  </div>
+                )}
+                <Input
+                  placeholder="Search history by course, instructor, provider, or creator..."
+                  value={historySearch}
+                  onChange={(e) => setHistorySearch(e.target.value)}
+                />
+                {filteredHistory.length === 0 ? (
+                  <p className="text-center text-gray-400 py-8 italic">No matching QR codes found.</p>
+                ) : (
+                  <div className="space-y-2 max-h-[350px] overflow-y-auto">
+                    {filteredHistory.map((item, displayIndex) => {
+                      const realIndex = history.indexOf(item);
+                      return (
+                        <div key={item.id || item.timestamp || displayIndex} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                          <div className="min-w-0 flex-1 mr-3">
+                            <div className="font-semibold text-sm truncate text-gray-900">{item.title}</div>
+                            <div className="text-xs text-gray-500 flex flex-wrap items-center gap-x-2 mt-0.5">
+                              <span>{new Date(item.timestamp).toLocaleString()}</span>
+                              {item.userName && (
+                                <span className="inline-flex items-center gap-1 font-medium text-[#0E2841] bg-white px-1.5 py-0.5 rounded border border-gray-200">
+                                  👤 {item.userName}
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                          <div className="flex items-center gap-1 flex-shrink-0">
+                            <button
+                              onClick={() => toggleFavorite(realIndex)}
+                              className={`text-lg px-1 ${item.isFavorite ? "text-amber-400" : "text-gray-300"}`}
+                            >{item.isFavorite ? "★" : "☆"}</button>
+                            <button onClick={() => downloadHistoryPPTX(item)} className="px-2 py-1 text-xs bg-[#d44a27] text-white rounded hover:bg-[#b03d20] font-medium" title="Download real-room PowerPoint deck">PPTX</button>
+                            <button onClick={() => downloadHistoryItem(item)} className="px-2 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700 font-medium">PNGs</button>
+                            <button onClick={() => loadFromItem(item)} className="px-2 py-1 text-xs bg-blue-500 text-white rounded hover:bg-blue-600 font-medium">Reload</button>
+                            <button onClick={() => renameHistory(realIndex)} className="px-2 py-1 text-xs bg-gray-500 text-white rounded hover:bg-gray-600">Edit</button>
+                            <button onClick={() => deleteHistory(realIndex)} className="px-2 py-1 text-xs bg-red-500 text-white rounded hover:bg-red-600">Delete</button>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 flex-shrink-0">
-                          <button
-                            onClick={() => toggleFavorite(realIndex)}
-                            className={`text-lg px-1 ${item.isFavorite ? "text-amber-400" : "text-gray-300"}`}
-                          >{item.isFavorite ? "★" : "☆"}</button>
-                          <button onClick={() => downloadHistoryItem(item)} className="px-2 py-1 text-xs bg-green-600 text-white rounded hover:bg-green-700 font-medium">Download</button>
-                          <button onClick={() => loadFromItem(item)} className="px-2 py-1 text-xs bg-blue-500 text-white rounded hover:bg-blue-600 font-medium">Reload</button>
-                          <button onClick={() => renameHistory(realIndex)} className="px-2 py-1 text-xs bg-gray-500 text-white rounded hover:bg-gray-600">Edit</button>
-                          <button onClick={() => deleteHistory(realIndex)} className="px-2 py-1 text-xs bg-red-500 text-white rounded hover:bg-red-600">Delete</button>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-          )}
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
         </Card>
 
         {/* Footer */}

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { dbStore } from "@/lib/db";
+import { dbErrorStatus, dbStore, probeSupabase } from "@/lib/db";
 
 export async function GET(req: Request) {
   try {
@@ -11,18 +11,42 @@ export async function GET(req: Request) {
       return NextResponse.json({ detail: "Unauthorized sync request" }, { status: 401 });
     }
 
-    const history = await dbStore.getHistory();
-    const templates = await dbStore.getTemplates();
-    const surveys = await dbStore.getSurveys();
+    const probe = await probeSupabase();
+    if (probe.error) {
+      return NextResponse.json(
+        {
+          exported_at: new Date().toISOString(),
+          count: 0,
+          supabase_configured: probe.configured,
+          supabase_error: probe.error,
+          detail: probe.error,
+          history: [],
+          templates: [],
+          surveys: [],
+        },
+        { status: 503 }
+      );
+    }
+
+    const [history, templates, surveys] = await Promise.all([
+      dbStore.getHistory(),
+      dbStore.getTemplates(),
+      dbStore.getSurveys(),
+    ]);
 
     return NextResponse.json({
       exported_at: new Date().toISOString(),
       count: history.length,
+      supabase_configured: probe.configured,
+      supabase_error: null,
       history,
       templates,
       surveys,
     });
   } catch (error: any) {
-    return NextResponse.json({ detail: error.message }, { status: 500 });
+    return NextResponse.json(
+      { detail: error.message, supabase_error: error.message },
+      { status: dbErrorStatus(error) }
+    );
   }
 }

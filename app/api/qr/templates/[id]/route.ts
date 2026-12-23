@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { dbStore } from "@/lib/db";
+import { dbErrorStatus, dbStore } from "@/lib/db";
 
 export async function DELETE(
   _req: Request,
@@ -10,6 +10,6 @@ export async function DELETE(
     await dbStore.deleteTemplate(id);
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ detail: error.message }, { status: 500 });
+    return NextResponse.json({ detail: error.message }, { status: dbErrorStatus(error) });
   }
 }

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { dbStore } from "@/lib/db";
+import { dbErrorStatus, dbStore } from "@/lib/db";
 
 export async function PUT(
   req: Request,
@@ -11,6 +11,6 @@ export async function PUT(
     await dbStore.updateHistoryTitle(id, body.title || "");
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ detail: error.message }, { status: 500 });
+    return NextResponse.json({ detail: error.message }, { status: dbErrorStatus(error) });
   }
 }

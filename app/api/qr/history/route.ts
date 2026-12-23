@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { dbStore } from "@/lib/db";
+import { dbErrorStatus, dbStore } from "@/lib/db";
 
 export async function GET() {
   try {
     const items = await dbStore.getHistory();
     return NextResponse.json(items);
   } catch (error: any) {
-    return NextResponse.json({ detail: error.message }, { status: 500 });
+    return NextResponse.json({ detail: error.message }, { status: dbErrorStatus(error) });
   }
 }
 
@@ -16,6 +16,6 @@ export async function POST(req: Request) {
     const item = await dbStore.addHistory(body);
     return NextResponse.json(item);
   } catch (error: any) {
-    return NextResponse.json({ detail: error.message }, { status: 500 });
+    return NextResponse.json({ detail: error.message }, { status: dbErrorStatus(error) });
   }
 }
